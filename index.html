@@ -269,16 +269,17 @@ a.brand{color:inherit;text-decoration:none}
 .bounds label{display:block;min-width:0}
 .bounds input{font-size:1.1rem}
 #guide h3{margin-bottom:8px}
-.wheel-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.wheel-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 #guide .wheel-links a{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-content:center;padding:1.3rem 1.45rem;line-height:1.4;color:var(--ink);background:#e6f5ff;border:2px solid #cce6fa;border-radius:20px}
 #guide .wheel-links a.food{background:#fff5de;border-color:#ffe7af}
 #guide .wheel-links a.names{background:#efebff;border-color:#dfd5ff}
 #guide .wheel-links a::after{content:'→';grid-column:2;grid-row:1/3;font-size:1.5rem}
 #guide .wheel-links a.coin-link{background:#e1faef;border-color:#bbeed7}
+#guide .wheel-links a.dice-link{background:#fff0ee;border-color:#ffd4cf}
 #guide .wheel-links a:is(:hover,:focus-visible){border-color:var(--ink)}
 .wheel-links strong{font-size:1.25rem;font-weight:900;letter-spacing:-.025em}
 .wheel-links span{font-size:1rem;font-weight:600;color:#354967}
-@media(max-width:920px){
+@media(max-width:760px){
  .wheel-links{grid-template-columns:1fr;gap:10px}
  #guide .wheel-links a{padding:1rem}
 }
@@ -465,6 +466,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    <a href="number-wheel/" class="numbers"><strong>Random number wheel</strong><span>Spin 1–10, 1–100 or your own range.</span></a>
    <a href="food-wheel/" class="food"><strong>What should I eat?</strong><span>Pick dinner from a ready-made food wheel.</span></a>
    <a href="coin-flip/" class="coin-link"><strong>Flip a coin</strong><span>Heads, tails or two choices of your own.</span></a>
+   <a href="dice-roller/" class="dice-link"><strong>Dice roller</strong><span>Roll up to six dice and see the total.</span></a>
   </div>
  </section>
  <section aria-labelledby="questions">
