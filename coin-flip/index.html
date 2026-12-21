@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#e7f7ff">
-<title>Flip a Coin Online – Heads or Tails | Spin</title>
-<meta name="description" content="Flip a coin for heads or tails, get a yes or no answer, or add two custom choices. Keep score across tosses, turn off sound or get an instant result.">
+<title>Flip a Coin Online – Heads or Tails with a Score Counter</title>
+<meta name="description" content="Flip a coin for heads or tails, choose Yes or No, or put a name on each side. Keep score for a best-of-three toss or get an instant result.">
 <link rel="canonical" href="https://randompicker.fun/coin-flip/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Spin">
-<meta property="og:title" content="Flip a Coin Online – Heads or Tails | Spin">
-<meta property="og:description" content="Flip a coin for heads or tails, get a yes or no answer, or add two custom choices. Keep score across tosses, turn off sound or get an instant result.">
+<meta property="og:title" content="Flip a Coin Online – Heads or Tails with a Score Counter">
+<meta property="og:description" content="Flip a coin for heads or tails, choose Yes or No, or put a name on each side. Keep score for a best-of-three toss or get an instant result.">
 <meta property="og:url" content="https://randompicker.fun/coin-flip/">
 <meta property="og:image" content="https://randompicker.fun/coin-preview.png">
 <meta property="og:image:width" content="1200">
@@ -239,6 +239,7 @@ input{width:100%;padding:0 .9em;margin:.55rem 0 1.42rem}
 #guide details p{max-width:46em;padding:0 0 1.25em}
 #guide footer{border-top:1px solid var(--line);text-align:center;padding-top:2rem}
 #guide a{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:white;border-radius:15px;padding:.85em 1.3em;font-weight:900;text-decoration:none}
+#guide p a{display:inline;padding:0;border-radius:0;background:none;color:#1158b1;font-weight:800;text-decoration:underline;text-underline-offset:.15em}
 @media(max-width:760px){
  #guide h1 span{font-size:.72em;margin-top:.25em}
  .steps{grid-template-columns:1fr;gap:24px}
@@ -368,6 +369,7 @@ body[data-wheel=coin] #guide-title{margin-top:0;font-size:clamp(2.15rem,4vw,3.6r
 #scores.long .side div{font-size:clamp(14px,3.9vw,18px)}
 @media(max-height:540px){.side-choices{grid-template-columns:1.2fr 1fr 1fr;font-size:.8rem}.side-choices button{padding:.25em;min-height:38px}}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://randompicker.fun/coin-flip/#page","url":"https://randompicker.fun/coin-flip/","name":"Flip a Coin Online – Heads or Tails with a Score Counter","description":"Flip a coin for heads or tails, choose Yes or No, or put a name on each side. Keep score for a best-of-three toss or get an instant result.","inLanguage":"en","isPartOf":{"@id":"https://randompicker.fun/#site","name":"Spin","url":"https://randompicker.fun/"}}</script>
 <script type="text/plain" id="license">Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -512,13 +514,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </main>
 </div>
 <article id="guide" aria-labelledby="guide-title">
- <h2 id="guide-title">Flip a coin online</h2>
- <p class="lead">Who goes first? Call heads or tails with a friend, then tap the gold coin or press the space bar. Look for the duck’s face on heads and its little heart-shaped tail on tails.</p>
- <h2>Three ways to use the coin</h2>
+ <h2 id="guide-title">Flip a coin online for heads or tails</h2>
+ <p class="lead">Call your side, then tap the gold coin or press the space bar. The duck’s face means heads and its heart-shaped tail means tails. The two counters keep score as you flip.</p>
+ <h2>Three ways to use the coin flip simulator</h2>
  <ol class="steps">
-  <li><svg aria-hidden="true"><use href="#award"/></svg><h3>Heads or tails</h3><p>Call your side before the toss. To play best of three, tap <b>Reset</b> to start at zero. The first side to reach two wins.</p></li>
-  <li><svg aria-hidden="true"><use href="#mix"/></svg><h3>Yes or no</h3><p>Open <b>Heads / Tails</b> and choose <b>Yes / No</b>. Ask a question, like “Should we take the scenic route?” and tap the coin.</p></li>
-  <li><svg aria-hidden="true"><use href="#list"/></svg><h3>Two custom choices</h3><p>Choose <b>Custom</b> to put your own labels on the coin. Try “Beach” and “Park” or the names of two players.</p></li>
+  <li><svg aria-hidden="true"><use href="#award"/></svg><h3>Play best of three</h3><p>If you’ve played before, tap <b>Reset</b>. Flip once per round and stop when one side reaches two wins. At 1–1, the third toss breaks the tie.</p></li>
+  <li><svg aria-hidden="true"><use href="#mix"/></svg><h3>Get a yes or no answer</h3><p>Open <b>Heads / Tails</b> and choose <b>Yes / No</b>. Ask a question like “Should we take the scenic route?” and tap the coin.</p></li>
+  <li><svg aria-hidden="true"><use href="#list"/></svg><h3>Flip between two names</h3><p>Open the same menu and choose <b>Custom</b>. Enter a name on each side, tap <b>Save choices</b> and flip to decide who goes first.</p></li>
  </ol>
  <section class="related" aria-labelledby="more-wheels">
   <h2 id="more-wheels">More ways to pick</h2>
@@ -531,7 +533,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  </section>
  <section aria-labelledby="questions">
   <h2 id="questions">Coin flip questions</h2>
-  <details><summary>Is this a fair coin toss?</summary><p>Each side has a 50% chance. Your browser draws a random bit for every toss. Changing the flip time or the labels leaves the odds the same.</p></details>
+  <details><summary>Is this a fair coin toss?</summary><p>Each side has a 50% chance. Your browser draws a random bit for every toss. Longer flips add three turns per extra second and keep the odds the same.</p></details>
+  <details><summary>How do I flip a coin instantly?</summary><p>Open <b>Flip settings</b>, turn on <b>Instant result</b> and tap <b>Save</b>. Each tap still counts once. Use the speaker button to mute the sound.</p></details>
+  <details><summary>Can I put more than two names on a coin?</summary><p>A custom coin has two sides. If three or more people are playing, use the <a href="../">random name picker</a> so everyone gets an equal slice.</p></details>
   <details><summary>Can I get heads five times in a row?</summary><p>Yes. Five heads in five flips has a 1 in 32 chance. Even after five heads, the next flip still has a 1 in 2 chance of landing on tails.</p></details>
   <details><summary>What happens to my scores when I switch modes?</summary><p>Heads / Tails, Yes / No and Custom each keep their own counts in this browser when storage is available. Changing the custom labels starts a new custom score. Tap <b>Reset</b> to clear the current score. You can undo a reset before you flip again or change modes.</p></details>
  </section>

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#e7f7ff">
-<title>What Should I Eat? Spin the Food Wheel</title>
-<meta name="description" content="Pick dinner with a random food wheel. Spin for a quick meal, takeout or a veggie dish, or replace the choices with your favorite restaurants.">
+<title>Food Wheel – Random Dinner Picker for Tonight</title>
+<meta name="description" content="What should I eat tonight? Spin the food wheel for dinner, quick meals, takeout or veggie ideas. Add your own restaurants or plan a week without repeats.">
 <link rel="canonical" href="https://randompicker.fun/food-wheel/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Spin">
-<meta property="og:title" content="What Should I Eat? Spin the Food Wheel">
-<meta property="og:description" content="Pick dinner with a random food wheel. Spin for a quick meal, takeout or a veggie dish, or replace the choices with your favorite restaurants.">
+<meta property="og:title" content="Food Wheel – Random Dinner Picker for Tonight">
+<meta property="og:description" content="What should I eat tonight? Spin the food wheel for dinner, quick meals, takeout or veggie ideas. Add your own restaurants or plan a week without repeats.">
 <meta property="og:url" content="https://randompicker.fun/food-wheel/">
 <meta property="og:image" content="https://randompicker.fun/food-preview.png">
 <meta property="og:image:width" content="1200">
@@ -239,6 +239,7 @@ input{width:100%;padding:0 .9em;margin:.55rem 0 1.42rem}
 #guide details p{max-width:46em;padding:0 0 1.25em}
 #guide footer{border-top:1px solid var(--line);text-align:center;padding-top:2rem}
 #guide a{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:white;border-radius:15px;padding:.85em 1.3em;font-weight:900;text-decoration:none}
+#guide p a{display:inline;padding:0;border-radius:0;background:none;color:#1158b1;font-weight:800;text-decoration:underline;text-underline-offset:.15em}
 @media(max-width:760px){
  #guide h1 span{font-size:.72em;margin-top:.25em}
  .steps{grid-template-columns:1fr;gap:24px}
@@ -284,6 +285,7 @@ a.brand{color:inherit;text-decoration:none}
 
 
 
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://randompicker.fun/food-wheel/#page","url":"https://randompicker.fun/food-wheel/","name":"Food Wheel – Random Dinner Picker for Tonight","description":"What should I eat tonight? Spin the food wheel for dinner, quick meals, takeout or veggie ideas. Add your own restaurants or plan a week without repeats.","inLanguage":"en","isPartOf":{"@id":"https://randompicker.fun/#site","name":"Spin","url":"https://randompicker.fun/"}}</script>
 <script type="text/plain" id="license">Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -455,13 +457,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </main>
 </div>
 <article id="guide" aria-labelledby="guide-title">
- <h1 id="guide-title">What Should I Eat? <span>Spin the food wheel</span></h1>
- <p class="lead">Some nights the hardest part of dinner is choosing it. Spin for a meal idea, or open <b>Entries</b> and add the places that are still open near you.</p>
- <h2>Three ways to decide on dinner</h2>
+ <h1 id="guide-title">Food Wheel <span>What should I eat tonight?</span></h1>
+ <p class="lead">Spin the dinner wheel to pick from tacos, ramen, pizza, falafel, curry, pho, sushi and pasta. Want a different menu? Switch to <b>Quick</b>, <b>Takeout</b> or <b>Veggie</b>, or put your own choices in <b>Entries</b>.</p>
+ <h2>Three ways to use the random food picker</h2>
  <ol class="steps">
-  <li><svg aria-hidden="true"><use href="#clock"/></svg><h3>Short on time?</h3><p>Tap <b>Quick</b> for ideas like egg toast and wraps. Cross off anything you can’t make with what’s in the fridge by deleting its line in <b>Entries</b>.</p></li>
-  <li><svg aria-hidden="true"><use href="#list"/></svg><h3>Ordering with friends?</h3><p>Start with <b>Takeout</b>. Let each person swap one choice for a local restaurant. Check that everyone can eat at each place before you spin.</p></li>
-  <li><svg aria-hidden="true"><use href="#award"/></svg><h3>Planning the week?</h3><p>Try <b>Veggie</b> or <b>Dinner</b>. Pick a meal for Monday, choose <b>Remove</b> and spin for Tuesday. Open <b>Results</b> to see the menu, newest first.</p></li>
+  <li><svg aria-hidden="true"><use href="#clock"/></svg><h3>Use what’s in the fridge</h3><p>Have eggs and leftover rice? Tap <b>Quick</b> and keep omelet, egg toast and fried rice. Delete any dish you can’t make tonight before you spin.</p></li>
+  <li><svg aria-hidden="true"><use href="#list"/></svg><h3>Pick a takeout spot</h3><p>Start with <b>Takeout</b>. Let each friend replace one dish with a restaurant that’s open and within budget. Give each place just one slice.</p></li>
+  <li><svg aria-hidden="true"><use href="#award"/></svg><h3>Plan five dinners</h3><p>Start with <b>Veggie</b> or <b>Dinner</b>. Spin for Monday, choose <b>Remove</b> and repeat through Friday. Read <b>Results</b> from the fifth entry up to see the week in order.</p></li>
  </ol>
  <section class="related" aria-labelledby="more-wheels">
   <h2 id="more-wheels">More ways to pick</h2>
@@ -474,7 +476,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  </section>
  <section aria-labelledby="questions">
   <h2 id="questions">Food wheel questions</h2>
-  <details><summary>Can I make a wheel of my favorite restaurants?</summary><p>Yes. Replace the meals in <b>Entries</b> with at least two restaurant names, one per line. Your list stays in this browser when local storage is enabled.</p></details>
+  <details><summary>Can I make a restaurant picker wheel?</summary><p>Yes. Replace the meals in <b>Entries</b> with at least two restaurant names, one per line. Your list stays in this browser when local storage is enabled. Choosing another menu replaces the list.</p></details>
+  <details><summary>What if we only have two dinner ideas?</summary><p>Keep two lines on the wheel for a 50/50 spin. Or <a href="../coin-flip/">flip a coin with custom sides</a> and label them “Cook” and “Order in”.</p></details>
   <details><summary>Can I keep a meal out of the next spin?</summary><p>Choose <b>Remove</b> after it lands. If you change your mind, tap <b>Undo</b> right away. Choosing a preset again restores its full menu.</p></details>
   <details><summary>Will changing the menu affect my name picker?</summary><p>Each wheel has its own entries and results. Switching from dinner to takeout only replaces the food list. Your other wheels stay as you left them.</p></details>
  </section>

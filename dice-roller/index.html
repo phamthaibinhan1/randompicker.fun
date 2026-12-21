@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#e7f7ff">
-<title>Online Dice Roller – Roll 1 to 6 Dice | Spin</title>
-<meta name="description" content="Roll one to six virtual dice and see the total instantly. Tap the 3D dice for a board game, a 2d6 roll or a random number from 1 to 6.">
+<title>Dice Roller – Roll a Die or Up to 6 Dice Online</title>
+<meta name="description" content="Roll one to six virtual dice and see the total. Roll two dice (2d6) for a board game, then check the odds of each sum from 2 to 12.">
 <link rel="canonical" href="https://randompicker.fun/dice-roller/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Spin">
-<meta property="og:title" content="Online Dice Roller – Roll 1 to 6 Dice | Spin">
-<meta property="og:description" content="Roll one to six virtual dice and see the total instantly. Tap the 3D dice for a board game, a 2d6 roll or a random number from 1 to 6.">
+<meta property="og:title" content="Dice Roller – Roll a Die or Up to 6 Dice Online">
+<meta property="og:description" content="Roll one to six virtual dice and see the total. Roll two dice (2d6) for a board game, then check the odds of each sum from 2 to 12.">
 <meta property="og:url" content="https://randompicker.fun/dice-roller/">
 <meta property="og:image" content="https://randompicker.fun/dice-preview.png">
 <meta property="og:image:width" content="1200">
@@ -239,6 +239,7 @@ input{width:100%;padding:0 .9em;margin:.55rem 0 1.42rem}
 #guide details p{max-width:46em;padding:0 0 1.25em}
 #guide footer{border-top:1px solid var(--line);text-align:center;padding-top:2rem}
 #guide a{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:white;border-radius:15px;padding:.85em 1.3em;font-weight:900;text-decoration:none}
+#guide p a{display:inline;padding:0;border-radius:0;background:none;color:#1158b1;font-weight:800;text-decoration:underline;text-underline-offset:.15em}
 @media(max-width:760px){
  #guide h1 span{font-size:.72em;margin-top:.25em}
  .steps{grid-template-columns:1fr;gap:24px}
@@ -326,6 +327,23 @@ a.brand{color:inherit;text-decoration:none}
 #instant{width:1.4em;height:1.4em;accent-color:var(--blue);margin:0}
 #rollNote{color:#506780;font-size:.94rem;font-weight:700;margin:.55rem 0 1.3rem}
 body[data-wheel=dice] #guide-title{margin-top:0;font-size:clamp(2.15rem,4vw,3.6rem)}
+.odds{margin-top:1.25rem;padding:1.3rem min(3vw,2rem);border-radius:22px;background:#f2f9ff;border:1px solid #c7e4ff}
+#sums{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));align-items:stretch}
+#sums button{display:flex;flex-direction:column;justify-content:end;gap:0;border-radius:8px;font-variant-numeric:tabular-nums;min-height:44px}
+#sums span{display:flex;align-items:center;justify-content:center;width:81%;height:calc(var(--ways) * 1.65rem);background:#99dfff;border-radius:8px 8px 0 0}
+#sums b{width:100%;padding-top:.55rem;border-top:2px solid #a7cce7}
+#sums button:is(:hover,:focus-visible) span{background:#70c5ff}
+#sums button[aria-pressed=true] span{background:var(--blue);color:white}
+#sums button[aria-pressed=true] b{color:#1158b1;text-decoration:underline;text-underline-offset:.2em}
+#pairs{display:grid;gap:.35rem;text-align:center;margin-top:1.4rem;line-height:1.5}
+#pairs strong{font-weight:900}
+#pairs span{color:#425675;text-wrap:balance}
+@media(max-width:480px){
+ .odds{padding:1rem .25rem}
+ #sums button{font-size:.9rem}
+ #sums span{border-radius:5px 5px 0 0}
+ #pairs{font-size:.94rem;padding:0 .25rem;min-height:5rem}
+}
 .focus #diceGame{padding-top:max(54px,env(safe-area-inset-top))}
 @media(hover:hover){
   #counts button:not(:disabled):hover,#times button:hover{border-color:var(--blue)}
@@ -347,6 +365,7 @@ body[data-wheel=dice] #guide-title{margin-top:0;font-size:clamp(2.15rem,4vw,3.6r
   .focus #diceGame{padding-top:36px}
 }
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://randompicker.fun/dice-roller/#page","url":"https://randompicker.fun/dice-roller/","name":"Dice Roller – Roll a Die or Up to 6 Dice Online","description":"Roll one to six virtual dice and see the total. Roll two dice (2d6) for a board game, then check the odds of each sum from 2 to 12.","inLanguage":"en","isPartOf":{"@id":"https://randompicker.fun/#site","name":"Spin","url":"https://randompicker.fun/"}}</script>
 <script type="text/plain" id="license">Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -490,14 +509,35 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </main>
 </div>
 <article id="guide" aria-labelledby="guide-title">
- <h2 id="guide-title">Roll dice online</h2>
- <p class="lead">Choose one to six dice, then tap the dice or press the space bar to roll them together. Count the white dots on top of each die. The total appears below.</p>
+ <h2 id="guide-title">Roll a die or a handful of dice online</h2>
+ <p class="lead">Choose one to six dice, then tap the dice or press the space bar. Read the dots on the top faces. The dice roller adds them up and shows the total below.</p>
  <h2>How many dice do you need?</h2>
  <ol class="steps">
-  <li><svg aria-hidden="true"><use href="#list"/></svg><h3>One die for six choices</h3><p>Number your choices from 1 to 6. Select <b>1</b> under Number of dice, then tap the die to pick one. Each choice has the same chance.</p></li>
-  <li><svg aria-hidden="true"><use href="#award"/></svg><h3>Two dice for a board game</h3><p>Move the number of spaces shown under <b>Total</b>. If the top faces match, you rolled doubles.</p></li>
-  <li><svg aria-hidden="true"><use href="#mix"/></svg><h3>Three to six dice</h3><p>Try a high-score challenge. Everyone rolls the same number of dice once. Highest total wins. If two players tie, have them roll again.</p></li>
+  <li><svg aria-hidden="true"><use href="#list"/></svg><h3>Roll one die (1d6)</h3><p>Number six choices from 1 to 6. Select <b>1</b> under Number of dice and tap the die. Each choice has a 1 in 6 chance.</p></li>
+  <li><svg aria-hidden="true"><use href="#award"/></svg><h3>Roll two dice (2d6)</h3><p>Select <b>2</b> for a board game. Move the number of spaces shown under <b>Total</b>, from 2 to 12. Matching top faces mean doubles.</p></li>
+  <li><svg aria-hidden="true"><use href="#mix"/></svg><h3>Roll three to six dice</h3><p>Try a high-score challenge. Everyone rolls the same number of dice once. Highest total wins. If two players tie, have them roll again.</p></li>
  </ol>
+ <section aria-labelledby="two-dice-odds">
+  <h2 id="two-dice-odds">Two dice probability chart</h2>
+  <p>Two six-sided dice have 36 equally likely outcomes. The bars show how many ways you can roll each total. Select a bar to see the pairs.</p>
+  <div class="odds">
+   <div id="sums" role="group" aria-label="Choose a total for two dice"><button type="button" aria-pressed="false" aria-label="2 comes up 1 way out of 36 (2.8%)" data-pairs="1 + 1" style="--ways:1"><span>1</span><b>2</b></button>
+<button type="button" aria-pressed="false" aria-label="3 comes up 2 ways out of 36 (5.6%)" data-pairs="1 + 2, 2 + 1" style="--ways:2"><span>2</span><b>3</b></button>
+<button type="button" aria-pressed="false" aria-label="4 comes up 3 ways out of 36 (8.3%)" data-pairs="1 + 3, 2 + 2, 3 + 1" style="--ways:3"><span>3</span><b>4</b></button>
+<button type="button" aria-pressed="false" aria-label="5 comes up 4 ways out of 36 (11.1%)" data-pairs="1 + 4, 2 + 3, 3 + 2, 4 + 1" style="--ways:4"><span>4</span><b>5</b></button>
+<button type="button" aria-pressed="false" aria-label="6 comes up 5 ways out of 36 (13.9%)" data-pairs="1 + 5, 2 + 4, 3 + 3, 4 + 2, 5 + 1" style="--ways:5"><span>5</span><b>6</b></button>
+<button type="button" aria-pressed="true" aria-label="7 comes up 6 ways out of 36 (16.7%)" data-pairs="1 + 6, 2 + 5, 3 + 4, 4 + 3, 5 + 2, 6 + 1" style="--ways:6"><span>6</span><b>7</b></button>
+<button type="button" aria-pressed="false" aria-label="8 comes up 5 ways out of 36 (13.9%)" data-pairs="2 + 6, 3 + 5, 4 + 4, 5 + 3, 6 + 2" style="--ways:5"><span>5</span><b>8</b></button>
+<button type="button" aria-pressed="false" aria-label="9 comes up 4 ways out of 36 (11.1%)" data-pairs="3 + 6, 4 + 5, 5 + 4, 6 + 3" style="--ways:4"><span>4</span><b>9</b></button>
+<button type="button" aria-pressed="false" aria-label="10 comes up 3 ways out of 36 (8.3%)" data-pairs="4 + 6, 5 + 5, 6 + 4" style="--ways:3"><span>3</span><b>10</b></button>
+<button type="button" aria-pressed="false" aria-label="11 comes up 2 ways out of 36 (5.6%)" data-pairs="5 + 6, 6 + 5" style="--ways:2"><span>2</span><b>11</b></button>
+<button type="button" aria-pressed="false" aria-label="12 comes up 1 way out of 36 (2.8%)" data-pairs="6 + 6" style="--ways:1"><span>1</span><b>12</b></button></div>
+   <div id="pairs" role="status" aria-atomic="true">
+    <strong>7 comes up 6 ways out of 36 (16.7%)</strong>
+    <span>1 + 6, 2 + 5, 3 + 4, 4 + 3, 5 + 2, 6 + 1</span>
+   </div>
+  </div>
+ </section>
  <section class="related" aria-labelledby="more-wheels">
   <h2 id="more-wheels">More ways to pick</h2>
   <div class="wheel-links">
@@ -510,7 +550,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <section aria-labelledby="questions">
   <h2 id="questions">Dice roller questions</h2>
   <details><summary>Are the dice random?</summary><p>Yes. Each six-sided die uses a separate random draw from your browser. Each face has a 1 in 6 chance, even if it just came up on the previous roll.</p></details>
-  <details><summary>Why is 7 more common than 12 with two dice?</summary><p>There are six ways to roll 7, from 1 + 6 to 6 + 1. Only 6 + 6 makes 12. Out of 36 equally likely pairs, that gives 7 a 1 in 6 chance and 12 a 1 in 36 chance.</p></details>
+  <details><summary>Why is 7 more common than 12 with two dice?</summary><p>Every face of the first die has a match on the second that adds up to 7. Only two sixes make 12. If you want every number from 2 to 12 to have the same chance, set a custom range on the <a href="../number-wheel/">random number wheel</a>.</p></details>
   <details><summary>What does 3d6 mean?</summary><p>Roll three six-sided dice and add the results. Select <b>3</b> to get a total from 3 to 18. For 2d6, select <b>2</b>.</p></details>
   <details><summary>Can I roll without sound or animation?</summary><p>Tap the speaker to mute the dice. Open <b>Roll settings</b> and turn on <b>Instant result</b> to skip the animation.</p></details>
  </section>
@@ -942,4 +982,13 @@ $('saveRoll').onclick=()=>{
 };
 updateSound();syncScreen();chooseCount(count);
 new ResizeObserver(layout).observe(rollButton);
+
+// Exploring a total in the guide must never roll the dice or change the score.
+const sums=[...$('sums').children];
+for(const bar of sums)bar.onclick=()=>{
+  for(const option of sums)option.setAttribute('aria-pressed',String(option===bar));
+  const detail=$('pairs');
+  detail.querySelector('strong').textContent=bar.getAttribute('aria-label');
+  detail.querySelector('span').textContent=bar.dataset.pairs.replaceAll(' + ','\u00a0+\u00a0');
+};
 </script></body></html>

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#e7f7ff">
-<title>Random Number Wheel – Spin 1–100 or a Custom Range</title>
-<meta name="description" content="Spin a random number wheel from 1 to 10, 1 to 100 or a range you choose. Skip missing raffle tickets and remove drawn numbers to avoid repeats.">
+<title>Random Number Wheel – Spin 1 to 100 or a Custom Range</title>
+<meta name="description" content="Pick a number from 1 to 10, 1 to 20, 1 to 100 or your own range. Remove drawn numbers to avoid repeats or paste only the raffle tickets you sold.">
 <link rel="canonical" href="https://randompicker.fun/number-wheel/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Spin">
-<meta property="og:title" content="Random Number Wheel – Spin 1–100 or a Custom Range">
-<meta property="og:description" content="Spin a random number wheel from 1 to 10, 1 to 100 or a range you choose. Skip missing raffle tickets and remove drawn numbers to avoid repeats.">
+<meta property="og:title" content="Random Number Wheel – Spin 1 to 100 or a Custom Range">
+<meta property="og:description" content="Pick a number from 1 to 10, 1 to 20, 1 to 100 or your own range. Remove drawn numbers to avoid repeats or paste only the raffle tickets you sold.">
 <meta property="og:url" content="https://randompicker.fun/number-wheel/">
 <meta property="og:image" content="https://randompicker.fun/number-preview.png">
 <meta property="og:image:width" content="1200">
@@ -239,6 +239,7 @@ input{width:100%;padding:0 .9em;margin:.55rem 0 1.42rem}
 #guide details p{max-width:46em;padding:0 0 1.25em}
 #guide footer{border-top:1px solid var(--line);text-align:center;padding-top:2rem}
 #guide a{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:white;border-radius:15px;padding:.85em 1.3em;font-weight:900;text-decoration:none}
+#guide p a{display:inline;padding:0;border-radius:0;background:none;color:#1158b1;font-weight:800;text-decoration:underline;text-underline-offset:.15em}
 @media(max-width:760px){
  #guide h1 span{font-size:.72em;margin-top:.25em}
  .steps{grid-template-columns:1fr;gap:24px}
@@ -284,6 +285,7 @@ a.brand{color:inherit;text-decoration:none}
 
 
 
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://randompicker.fun/number-wheel/#page","url":"https://randompicker.fun/number-wheel/","name":"Random Number Wheel – Spin 1 to 100 or a Custom Range","description":"Pick a number from 1 to 10, 1 to 20, 1 to 100 or your own range. Remove drawn numbers to avoid repeats or paste only the raffle tickets you sold.","inLanguage":"en","isPartOf":{"@id":"https://randompicker.fun/#site","name":"Spin","url":"https://randompicker.fun/"}}</script>
 <script type="text/plain" id="license">Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -466,13 +468,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </main>
 </div>
 <article id="guide" aria-labelledby="guide-title">
- <h1 id="guide-title">Random Number Wheel <span>Spin 1–10, 1–100 or a custom range</span></h1>
- <p class="lead">Pick a seat, draw a raffle ticket or decide which question to answer next. Choose a range above the wheel and tap <b>Spin</b>. Each number has the same chance.</p>
- <h2>How to spin a number from your own range</h2>
+ <h1 id="guide-title">Random Number Wheel <span>Pick a number from 1 to 100 or set your own range</span></h1>
+ <p class="lead">Choose <b>1–10</b>, <b>1–20</b> or <b>1–100</b> above the wheel, then tap <b>Spin</b>. Each number has an equal chance. For a raffle with gaps in the ticket numbers, you can paste just the numbers you sold.</p>
+ <h2>How to draw raffle numbers without repeats</h2>
  <ol class="steps">
   <li><svg aria-hidden="true"><use href="#list"/></svg><h3>Set the first and last numbers</h3><p>For tickets 201 through 250, tap <b>Custom</b>, enter 201 and 250, then choose <b>Use range</b>. You’ll get all 50 tickets.</p></li>
-  <li><svg aria-hidden="true"><use href="#mix"/></svg><h3>Skip missing tickets</h3><p>Open <b>Entries</b> and delete any unsold numbers. If you already have the ticket IDs, paste them one per line instead.</p></li>
-  <li><svg aria-hidden="true"><use href="#award"/></svg><h3>Draw without repeats</h3><p>Spin and choose <b>Remove</b> to retire the winning ticket. You can review every draw in <b>Results</b>.</p></li>
+  <li><svg aria-hidden="true"><use href="#mix"/></svg><h3>Skip unsold tickets</h3><p>Say tickets 204 and 218 never sold. Delete those two lines in <b>Entries</b>. The counter should now show 48. Each remaining ticket has a 1 in 48 chance.</p></li>
+  <li><svg aria-hidden="true"><use href="#award"/></svg><h3>Remove each winner</h3><p>Spin and choose <b>Remove</b>. You now have 47 tickets for the next prize. Open <b>Results</b> to see the winning numbers, newest first.</p></li>
  </ol>
  <section class="related" aria-labelledby="more-wheels">
   <h2 id="more-wheels">More ways to pick</h2>
@@ -485,7 +487,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  </section>
  <section aria-labelledby="questions">
   <h2 id="questions">Number wheel questions</h2>
-  <details><summary>How do I pick a random number from 1 to 100?</summary><p>Tap <b>1–100</b> above the wheel, then spin. Each number starts with a 1 in 100 chance. Choose <b>Close</b> to keep the same odds for the next spin.</p></details>
+  <details><summary>How do I pick a number between 1 and 100?</summary><p>Tap <b>1–100</b> and spin. Both 1 and 100 are included. Each number has a 1 in 100 chance. Choose <b>Close</b> to keep the same odds for the next spin.</p></details>
+  <details><summary>Can I use my own list of numbers?</summary><p>Yes. Replace the contents of <b>Entries</b> with one number per line. For example, paste 4, 17 and 53 on separate lines for three equal slices. If your tickets have leading zeros, paste them exactly as printed.</p></details>
+  <details><summary>Is spinning 2–12 the same as rolling two dice?</summary><p>On a wheel with 11 numbers, 2 and 7 are equally likely. When you <a href="../dice-roller/">roll two dice</a>, there are six ways to make 7 and only one way to make 2.</p></details>
   <details><summary>Can I start at zero?</summary><p>Yes. Choose <b>Custom</b> and enter 0 and 9 to pick a single digit. The wheel accepts whole numbers from 0 to 9,999, with up to 1,000 consecutive numbers per range.</p></details>
   <details><summary>How do I put the removed numbers back?</summary><p>Tap the original range again. For a custom range, re-enter both ends. This replaces the entries and keeps past draws in <b>Results</b>.</p></details>
  </section>

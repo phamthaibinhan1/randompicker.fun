@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#e7f7ff">
-<title>Spin the Wheel – Free Random Name Picker</title>
-<meta name="description" content="Paste your list, check for duplicate names and spin the wheel to pick a winner. Set a 1–60 second timer and remove winners to draw again without repeats.">
+<title>Random Name Picker – Spin the Wheel for Free</title>
+<meta name="description" content="Pick a random name from a list for class or a giveaway. Paste one name per line, catch duplicates and remove each winner to draw without repeats.">
 <link rel="canonical" href="https://randompicker.fun/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Spin">
-<meta property="og:title" content="Spin the Wheel – Free Random Name Picker">
-<meta property="og:description" content="Paste your list, check for duplicate names and spin the wheel to pick a winner. Set a 1–60 second timer and remove winners to draw again without repeats.">
+<meta property="og:title" content="Random Name Picker – Spin the Wheel for Free">
+<meta property="og:description" content="Pick a random name from a list for class or a giveaway. Paste one name per line, catch duplicates and remove each winner to draw without repeats.">
 <meta property="og:url" content="https://randompicker.fun/">
 <meta property="og:image" content="https://randompicker.fun/spin-preview.png">
 <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Spin with eight names on a pastel wheel and a red pointer on Leo">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","url":"https://randompicker.fun/","name":"Spin","alternateName":"RandomPicker.fun","inLanguage":"en"}
+{"@context":"https://schema.org","@type":"WebSite","@id":"https://randompicker.fun/#site","url":"https://randompicker.fun/","name":"Spin","alternateName":"RandomPicker.fun","inLanguage":"en"}
 </script>
 <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
 
@@ -242,6 +242,7 @@ input{width:100%;padding:0 .9em;margin:.55rem 0 1.42rem}
 #guide details p{max-width:46em;padding:0 0 1.25em}
 #guide footer{border-top:1px solid var(--line);text-align:center;padding-top:2rem}
 #guide a{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:white;border-radius:15px;padding:.85em 1.3em;font-weight:900;text-decoration:none}
+#guide p a{display:inline;padding:0;border-radius:0;background:none;color:#1158b1;font-weight:800;text-decoration:underline;text-underline-offset:.15em}
 @media(max-width:760px){
  #guide h1 span{font-size:.72em;margin-top:.25em}
  .steps{grid-template-columns:1fr;gap:24px}
@@ -287,6 +288,7 @@ a.brand{color:inherit;text-decoration:none}
 
 
 
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://randompicker.fun/#page","url":"https://randompicker.fun/","name":"Random Name Picker – Spin the Wheel for Free","description":"Pick a random name from a list for class or a giveaway. Paste one name per line, catch duplicates and remove each winner to draw without repeats.","inLanguage":"en","isPartOf":{"@id":"https://randompicker.fun/#site","name":"Spin","url":"https://randompicker.fun/"}}</script>
 <script type="text/plain" id="license">Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -452,11 +454,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </main>
 </div>
 <article id="guide" aria-labelledby="guide-title">
- <h1 id="guide-title">Spin the Wheel <span>Free Random Name Picker</span></h1>
- <p class="lead">Who presents first? Who wins the next prize? Turn a class roster or giveaway list into a wheel of names. Each person gets one slice, and you can remove each winner as you go.</p>
- <h2>How to pick names without repeats</h2>
+ <h1 id="guide-title">Random Name Picker <span>Spin the wheel for free</span></h1>
+ <p class="lead">Paste a class roster or a list of giveaway entries into the wheel. Each name gets one equal slice. Spin once for a winner, or remove names as you go to give everyone a turn.</p>
+ <h2>How to pick a name from a list without repeats</h2>
  <ol class="steps">
-  <li><svg aria-hidden="true"><use href="#list"/></svg><h3>Paste your list</h3><p>In <b>Entries</b>, replace the samples with one name per line. You can paste a spreadsheet column. Check flagged names before you spin.</p></li>
+  <li><svg aria-hidden="true"><use href="#list"/></svg><h3>Check for duplicates</h3><p>Open <b>Entries</b> and replace the samples with one name per line. A spreadsheet column works too. Use <b>Remove duplicates</b> for accidental copies.</p></li>
   <li><svg aria-hidden="true"><use href="#clock"/></svg><h3>Set the timer</h3><p>Choose 1 to 60 seconds in <b>Spin settings</b>. Try 5 seconds for a classroom turn or 15 for a prize draw. Tap the wheel to start.</p></li>
   <li><svg aria-hidden="true"><use href="#award"/></svg><h3>Remove each winner</h3><p>Choose <b>Remove</b> after each spin to leave that person out of the next draw. <b>Close</b> keeps them on the wheel.</p></li>
  </ol>
@@ -470,11 +472,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
  </section>
  <section aria-labelledby="questions">
-  <h2 id="questions">Frequently asked questions</h2>
+  <h2 id="questions">Questions about the name picker</h2>
   <details><summary>Does each name have the same chance?</summary><p>Yes. Spin uses your browser’s random number generator to select one entry before the wheel starts moving. With ten names, each has a 1 in 10 chance. Changing the spin time only changes how long you wait.</p></details>
-  <details><summary>Can I use the wheel spinner in class?</summary><p>Yes. For a reading rotation, paste your roster and choose <b>Remove</b> after each turn. If you project the wheel, use first names or initials and collapse the entries panel. When one name remains, that student goes last.</p></details>
+  <details><summary>How do I pick students in random order?</summary><p>Paste the names of the students present today. For a class of 12, spin 11 times and choose <b>Remove</b> each time. The last name left goes twelfth. If you project the wheel, use initials and collapse the entries panel.</p></details>
   <details><summary>What if two students have the same name?</summary><p>Add a last initial, like Alex R. and Alex T., so each student gets a slice. Spin flags repeated names even if the capitalization or spacing differs. For accidental copies, <b>Remove duplicates</b> keeps the first spelling.</p></details>
   <details><summary>How do I draw three giveaway winners?</summary><p>Decide the prize order first. For three prizes and 20 names, spin with 20, 19 and then 18 names by removing each winner. Open <b>Results</b> to check the order, newest first. On a phone, tap <b>Entries</b> first.</p></details>
+  <details><summary>Can I use the wheel spinner for other choices?</summary><p>Yes. Enter one option per line. For example, paste the titles of three books and spin to pick the next one for your book club. For a choice between just two books, you can also <a href="coin-flip/">put a title on each side of a coin</a>.</p></details>
   <details><summary>Where are my names and results saved?</summary><p>Spin saves your list and results in this browser when local storage is available. They don’t travel with the link. On a shared device, clear <b>Entries</b> and <b>Results</b> separately when you finish.</p></details>
  </section>
  <footer><a href="#play">Back to the wheel <span aria-hidden="true">↑</span></a></footer>
