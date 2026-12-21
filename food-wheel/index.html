@@ -266,19 +266,21 @@ a.brand{color:inherit;text-decoration:none}
 .bounds label{display:block;min-width:0}
 .bounds input{font-size:1.1rem}
 #guide h3{margin-bottom:8px}
-.wheel-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.wheel-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 #guide .wheel-links a{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-content:center;padding:1.3rem 1.45rem;line-height:1.4;color:var(--ink);background:#e6f5ff;border:2px solid #cce6fa;border-radius:20px}
 #guide .wheel-links a.food{background:#fff5de;border-color:#ffe7af}
 #guide .wheel-links a.names{background:#efebff;border-color:#dfd5ff}
 #guide .wheel-links a::after{content:'→';grid-column:2;grid-row:1/3;font-size:1.5rem}
+#guide .wheel-links a.coin-link{background:#e1faef;border-color:#bbeed7}
 #guide .wheel-links a:is(:hover,:focus-visible){border-color:var(--ink)}
 .wheel-links strong{font-size:1.25rem;font-weight:900;letter-spacing:-.025em}
 .wheel-links span{font-size:1rem;font-weight:600;color:#354967}
-@media(max-width:760px){
+@media(max-width:920px){
  .wheel-links{grid-template-columns:1fr;gap:10px}
  #guide .wheel-links a{padding:1rem}
 }
 </style>
+
 
 
 <script type="text/plain" id="license">Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
@@ -461,10 +463,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <li><svg aria-hidden="true"><use href="#award"/></svg><h3>Planning the week?</h3><p>Try <b>Veggie</b> or <b>Dinner</b>. Pick a meal for Monday, choose <b>Remove</b> and spin for Tuesday. Open <b>Results</b> to see the menu, newest first.</p></li>
  </ol>
  <section class="related" aria-labelledby="more-wheels">
-  <h2 id="more-wheels">More wheels to spin</h2>
+  <h2 id="more-wheels">More ways to pick</h2>
   <div class="wheel-links">
    <a href="../" class="names"><strong>Random name picker</strong><span>Decide who gets to pick dessert.</span></a>
    <a href="../number-wheel/" class="numbers"><strong>Random number wheel</strong><span>Pick a dish by its menu number.</span></a>
+   <a href="../coin-flip/" class="coin-link"><strong>Flip a coin</strong><span>Heads, tails or two choices of your own.</span></a>
   </div>
  </section>
  <section aria-labelledby="questions">
@@ -494,6 +497,54 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </dialog>
 <div id="toast" role="status" hidden><span></span><button id="undo">Undo</button></div>
 <script>'use strict';
+const mode=document.body.dataset.wheel;
+// Only load GA4 on the published site.
+function setupAnalytics(){
+  if(location.origin!=='https://randompicker.fun'||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
+  const id='G-Y7RGGPD1DW';
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){window.dataLayer.push(arguments)}
+  gtag('js',new Date());
+  gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false});
+  const tag=document.createElement('script');
+  tag.async=true;
+  tag.src='https://www.googletagmanager.com/gtag/js?id='+id;
+  document.head.appendChild(tag);
+  return (event,params)=>gtag('event',event,params);
+}
+const trackEvent=setupAnalytics();
+const $=id=>document.getElementById(id);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+if(location.protocol==='file:'){
+  for(const link of document.querySelectorAll('a[href$="/"]'))link.href+='index.html';
+}
+for(const dialog of document.querySelectorAll('dialog')){
+  dialog.querySelector('.dismiss')?.addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('click',e=>{
+    if(e.target!==dialog)return;
+    const r=dialog.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
+  });
+}
+const full=$('fullscreen');
+function syncScreen(){
+  const active=!!document.fullscreenElement||document.body.classList.contains('focus');
+  full.querySelector('use').setAttribute('href',active?'#shrink':'#expand');
+  full.title=active?'Exit full screen':document.fullscreenEnabled?'Full screen':'Focus mode';
+  full.setAttribute('aria-label',full.title);
+}
+full.onclick=async()=>{
+  try{
+    if(document.body.classList.contains('focus'))document.body.classList.remove('focus');
+    else if(document.fullscreenElement)await document.exitFullscreen();
+    else if(document.fullscreenEnabled)await document.documentElement.requestFullscreen();
+    else document.body.classList.toggle('focus');
+  }catch{document.body.classList.toggle('focus')}
+  syncScreen();
+};
+document.addEventListener('fullscreenchange',syncScreen);
+
+'use strict';
 const circle=2*Math.PI;
 const ink='#081a44';
 const colors=['#83d4ff','#ffed8e','#9bf5c7','#ffb6bd','#83d4ff','#ffed8e','#9bf5c7','#d5baff'];
@@ -575,26 +626,8 @@ function disc(canvas,entries,selected=-1){
 }
 
 'use strict';
-const mode=document.body.dataset.wheel;
-// Only load GA4 on the published site.
-function setupAnalytics(){
-  if(location.origin!=='https://randompicker.fun'||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
-  const id='G-Y7RGGPD1DW';
-  window.dataLayer=window.dataLayer||[];
-  function gtag(){window.dataLayer.push(arguments)}
-  gtag('js',new Date());
-  gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false});
-  const tag=document.createElement('script');
-  tag.async=true;
-  tag.src='https://www.googletagmanager.com/gtag/js?id='+id;
-  document.head.appendChild(tag);
-  return ()=>gtag('event','spin_start',{wheel_type:mode});
-}
-const trackSpin=setupAnalytics();
-const $=id=>document.getElementById(id);
 const names=$('names'),wheel=$('wheel'),canvas=$('disc'),panel=$('panel'),sheet=$('sheet'),main=document.querySelector('main');
 const mobile=matchMedia('(max-width:760px),(max-width:1000px) and (orientation:portrait),(max-height:480px) and (orientation:landscape)');
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const meals={
   dinner:['Tacos','Ramen','Pizza','Falafel','Curry','Pho','Sushi','Pasta'],
   quick:['Wraps','Egg toast','Soup','Omelet','Salad','Noodles','Tuna melt','Fried rice'],
@@ -610,9 +643,6 @@ const presets=[...document.querySelectorAll('#presets [data-set]')].map(button=>
   return {button,values:mode==='food'?meals[id]:range(1,Number(id))};
 });
 if(mode!=='names')$('sample').textContent=mode==='food'?'Restore dinner ideas':'Restore 1–10';
-if(location.protocol==='file:'){
-  for(const link of document.querySelectorAll('a[href$="/"]'))link.href+='index.html';
-}
 let saved;
 try{saved=JSON.parse(localStorage.getItem(key))}catch{}
 let historyList=Array.isArray(saved?.results)?saved.results:[];
@@ -894,14 +924,6 @@ $('lastNumber').onblur=names.onblur;
 viewport?.addEventListener('resize',fitSheet);
 viewport?.addEventListener('scroll',fitSheet);
 window.addEventListener('resize',fitSheet);
-for(const dialog of document.querySelectorAll('dialog')){
-  dialog.querySelector('.dismiss')?.addEventListener('click',()=>dialog.close());
-  dialog.addEventListener('click',e=>{
-    if(e.target!==dialog)return;
-    const r=dialog.getBoundingClientRect();
-    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
-  });
-}
 function refreshTime(){
   $('time').querySelector('span').textContent=seconds===60?'1 min':seconds+' sec';
   $('config').title='Spin settings · '+seconds+' sec';
@@ -939,23 +961,6 @@ function note(hz,length,delay=0,level=.06){
   osc.connect(g);g.connect(ctx.destination);osc.start(t);osc.stop(t+length);
 }
 $('sound').onclick=()=>{sound=!sound;soundIcon();persist();armAudio();note(760,.13)};
-const full=$('fullscreen');
-function syncScreen(){
-  const active=!!document.fullscreenElement||document.body.classList.contains('focus');
-  full.querySelector('use').setAttribute('href',active?'#shrink':'#expand');
-  full.title=active?'Exit full screen':document.fullscreenEnabled?'Full screen':'Focus mode';
-  full.setAttribute('aria-label',full.title);
-}
-full.onclick=async()=>{
-  try{
-    if(document.body.classList.contains('focus'))document.body.classList.remove('focus');
-    else if(document.fullscreenElement)await document.exitFullscreen();
-    else if(document.fullscreenEnabled)await document.documentElement.requestFullscreen();
-    else document.body.classList.toggle('focus');
-  }catch{document.body.classList.toggle('focus')}
-  syncScreen();
-};
-document.addEventListener('fullscreenchange',syncScreen);
 function spin(){
   if(busy||document.querySelector('dialog[open]'))return;
   if(entries.length<2||duplicates){
@@ -968,7 +973,7 @@ function spin(){
   const startTime=performance.now(),duration=seconds*1000;
   let last=pointed(start,n),tick=-100,kick=-100;
   busy=true;buttons();wheel.classList.add('running');
-  trackSpin?.();
+  trackEvent?.('spin_start',{wheel_type:mode});
   function frame(now){
     const t=Math.max(0,Math.min(1,(now-startTime)/duration));
     const a=start+distance*easing(t);
