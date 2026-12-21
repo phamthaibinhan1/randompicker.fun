@@ -298,11 +298,11 @@ a.brand{color:inherit;text-decoration:none}
 .die,.die canvas,.dice-shadow,.spark{display:block;position:absolute;pointer-events:none}
 .die{transform:translate(-50%,-50%)}
 .die canvas{width:100%;height:100%;inset:0}
-.dice-shadow{left:8%;bottom:-4%;width:84%;height:16%;background:radial-gradient(ellipse closest-side,#16457569,#174f8448 35%,#1760a414 76%,transparent)}
+.dice-shadow{left:18%;top:26%;width:66%;height:65%;border-radius:23%;background:#143e6e66;filter:blur(var(--softness))}
 .spark{width:21%;aspect-ratio:1;background:radial-gradient(closest-side,#fff 5%,#ffffffa3 17%,transparent 100%);animation:sparkle 3.2s ease-in-out infinite}
 .spark::before{content:"";display:block;height:100%;background:#fff;clip-path:polygon(50% 0,53% 34%,59% 43%,100% 50%,60% 55%,54% 64%,50% 100%,46% 64%,41% 56%,0 50%,41% 46%,46% 37%)}
-.die:nth-child(odd) .spark{top:10%;right:10%;animation-delay:-.8s}
-.die:nth-child(even) .spark{top:13%;left:12%;animation-delay:-2.6s}
+.die:nth-child(odd) .spark{top:6%;right:15%;animation-delay:-.8s}
+.die:nth-child(even) .spark{top:5%;left:18%;animation-delay:-2.6s}
 @keyframes sparkle{0%,70%,100%{opacity:.13;transform:scale(.45) rotate(-12deg)}28%{opacity:.96;transform:scale(1.1) rotate(15deg)}}
 #roll[aria-disabled=true] .spark,.die:nth-child(n+3) .spark{display:none}
 .sum{line-height:1.08}
@@ -491,11 +491,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </div>
 <article id="guide" aria-labelledby="guide-title">
  <h2 id="guide-title">Roll dice online</h2>
- <p class="lead">Choose one to six dice, then tap anywhere on the dice or press the space bar to roll them together. Read the large face pointing toward you on each die. The total below adds up those faces.</p>
+ <p class="lead">Choose one to six dice, then tap the dice or press the space bar to roll them together. Count the white dots on top of each die. The total appears below.</p>
  <h2>How many dice do you need?</h2>
  <ol class="steps">
   <li><svg aria-hidden="true"><use href="#list"/></svg><h3>One die for six choices</h3><p>Number your choices from 1 to 6. Select <b>1</b> under Number of dice, then tap the die to pick one. Each choice has the same chance.</p></li>
-  <li><svg aria-hidden="true"><use href="#award"/></svg><h3>Two dice for a board game</h3><p>Move the number of spaces shown under <b>Total</b>. If your game gives you an extra turn for doubles, check the two front faces for a match.</p></li>
+  <li><svg aria-hidden="true"><use href="#award"/></svg><h3>Two dice for a board game</h3><p>Move the number of spaces shown under <b>Total</b>. If the top faces match, you rolled doubles.</p></li>
   <li><svg aria-hidden="true"><use href="#mix"/></svg><h3>Three to six dice</h3><p>Try a high-score challenge. Everyone rolls the same number of dice once. Highest total wins. If two players tie, have them roll again.</p></li>
  </ol>
  <section class="related" aria-labelledby="more-wheels">
@@ -576,7 +576,9 @@ document.addEventListener('fullscreenchange',syncScreen);
 'use strict';
 
 // Local axes: right 3, up 1, front 5. Opposite faces sum to seven.
-// A pose maps local coordinates to screen right, up and toward the viewer.
+// Quarter turns put the result on world +Z (the top of the die).
+// View the table from 77 degrees above horizontal.
+const cameraTilt=13*Math.PI/180;
 const quarterTurns=[null,[1,0,0],[0,2,0],[0,-1,1],[0,1,0],[0,0,0],[-1,0,0]];
 const diceColors=[[0,152,255],[255,94,79],[14,196,150],[154,104,247],[255,157,20],[248,97,168]];
 const dieSpan=3.14;
@@ -608,10 +610,13 @@ function diePose(index,from,to,t,turn=1){
   const bounce=t<.65?flight:late<.7?late/.7:(late-.7)/.3;
   const height=t>=1?0:4*bounce*(1-bounce)*(t<.65 ? 1 : late<.7 ? .19 : .035);
   const rock=late?Math.sin(late*3*Math.PI)*(1-late)**2:0;
-  rotate(m,3,6,.28+.34*rock);
-  rotate(m,6,0,direction*(.30-.22*rock));
-  rotate(m,0,3,(index%2?-.20:.105)+direction*(.27*height+.18*rock));
-  return {m,height,zoom:1-.22*height,lift:.27*height};
+  rotate(m,3,6,.26*rock);
+  rotate(m,6,0,-direction*.18*rock);
+  const yaw=(index%2?-.20:.105)+direction*(.27*height+.18*rock);
+  rotate(m,0,3,yaw);
+  // Apply the same camera to all dice, after they turn on the table.
+  rotate(m,3,6,-cameraTilt);
+  return {m,height,yaw,zoom:1-.12*height,lift:.14*height};
 }
 
 function square(n){return n*n}
@@ -627,6 +632,9 @@ function drawDie(pixels,size,m,color){
   const ix=1/(fx||1e-10),iy=1/(fy||1e-10),iz=1/(fz||1e-10);
   const bx=Math.abs(ix),by=Math.abs(iy),bz=Math.abs(iz);
   const xSide=fx>0?3:4,ySide=fy>0?1:6,zSide=fz>0?5:2;
+  // Keep side pips in the shade so the raised, upward-facing result reads first.
+  const contrast=cosine=>Math.min(1,Math.abs(cosine)**2*2.4);
+  const cx=contrast(fx),cy=contrast(fy),cz=contrast(fz);
   pixels.fill(0);
   let offset=0;
   for(let row=0;row<size;row++){
@@ -651,12 +659,12 @@ function drawDie(pixels,size,m,color){
       const right=(nx*rx+ny*ry+nz*rz)*inv,up=(nx*ux+ny*uy+nz*uz)*inv;
       const front=facing*inv;
       // Map the pip pattern to the most exposed local plane.
-      let face,s,h,verticalS,verticalH;
+      let face,s,h,verticalS,verticalH,pipLight;
       if(Math.abs(x)>Math.abs(y)&&Math.abs(x)>Math.abs(z)){
-        face=xSide;s=y;h=z;verticalS=uy;verticalH=uz;
+        face=xSide;s=y;h=z;verticalS=uy;verticalH=uz;pipLight=cx;
       }else if(Math.abs(y)>Math.abs(z)){
-        face=ySide;s=x;h=z;verticalS=ux;verticalH=uz;
-      }else{face=zSide;s=x;h=y;verticalS=ux;verticalH=uy}
+        face=ySide;s=x;h=z;verticalS=ux;verticalH=uz;pipLight=cy;
+      }else{face=zSide;s=x;h=y;verticalS=ux;verticalH=uy;pipLight=cz}
       const spacing=.49;
       const dx=Math.abs(s)-spacing,dy=Math.abs(h)-spacing;
       const middle=s*s+h*h;
@@ -683,9 +691,9 @@ function drawDie(pixels,size,m,color){
         const white=255-50*dark-42*pow16(dark)-12*rim;
         const lip=Math.max(0,1-Math.abs(dist-.201)*43);
         const shine=lip*(20-460*upper);
-        r=r*(1-edge)+shine+(white-8*dark)*edge;
-        g=g*(1-edge)+shine+(white-4*dark)*edge;
-        bv=bv*(1-edge)+shine+white*edge;
+        r+=pipLight*(shine+(white-8*dark-r)*edge);
+        g+=pipLight*(shine+(white-4*dark-g)*edge);
+        bv+=pipLight*(shine+(white-bv)*edge);
       }
       pixels[offset]=r;pixels[offset+1]=g;pixels[offset+2]=bv;pixels[offset+3]=255;
     }
@@ -787,7 +795,7 @@ function paint(i,pose,size){
   drawDie(die.image.data,size,pose.m,diceColors[i]);
   die.g.putImageData(die.image,0,0);
   die.canvas.style.transform='translateY('+(-pose.lift*scale)+'px) scale('+pose.zoom+')';
-  die.shadow.style.transform='scale('+(1-.34*pose.height)+')';
+  die.shadow.style.transform='rotate('+(-pose.yaw)+'rad) scale('+(1-.26*pose.height)+')';
   die.shadow.style.opacity=String(1-pose.height*.58);
 }
 function settled(){
@@ -804,7 +812,8 @@ function layout(){
     const style=dice[i].element.style;
     style.width=style.height=scale*dieSpan+'px';
     style.left=w*.5+x*scale+'px';
-    style.top=h*.5+(y-.135)*scale+'px';
+    style.top=h*.5+(y-.05)*scale+'px';
+    style.setProperty('--softness',scale*.115+'px');
   });
   if(!busy&&previous!==scale)settled();
 }
