@@ -4,19 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#e7f7ff">
-<title>Spin the Wheel – Free Random Name Picker &amp; Wheel Spinner</title>
-<meta name="description" content="Spin the wheel to pick a random name, number or winner. Paste your list, set the spin time and remove winners between rounds. Free to use, no sign-up.">
+<title>Spin the Wheel – Free Random Name Picker</title>
+<meta name="description" content="Paste your list, check for duplicate names and spin the wheel to pick a winner. Set a 1–60 second timer and remove winners to draw again without repeats.">
 <link rel="canonical" href="https://randompicker.fun/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Spin.">
+<meta property="og:site_name" content="Spin">
 <meta property="og:title" content="Spin the Wheel – Free Random Name Picker">
-<meta property="og:description" content="Add names or numbers, spin the wheel and pick a winner. Remove winners as you go to give everyone a turn.">
+<meta property="og:description" content="Paste your list, check for duplicate names and spin the wheel to pick a winner. Set a 1–60 second timer and remove winners to draw again without repeats.">
 <meta property="og:url" content="https://randompicker.fun/">
 <meta property="og:image" content="https://randompicker.fun/spin-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Spin with eight names on a pastel wheel and a red pointer on Leo">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","url":"https://randompicker.fun/","name":"Spin","alternateName":"RandomPicker.fun","inLanguage":"en"}
+</script>
 <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
 
 <style>@font-face {
@@ -248,6 +251,36 @@ input{width:100%;padding:0 .9em;margin:.55rem 0 1.42rem}
  #guide summary{font-size:1.07rem}
  #guide p{font-size:1rem}
 }
+
+/* Shortcuts on the two preset wheels. Keep the original name picker full height. */
+a.brand{color:inherit;text-decoration:none}
+#presets{display:flex;align-self:center;flex:none;gap:clamp(4px,1.6vw,12px);padding:clamp(10px,2vh,22px) 0 4px;width:min(92%,510px)}
+#presets button{flex:1;min-height:44px;font-size:clamp(.88rem,3.85vw,1.08rem);border:2px solid #bfd4e9;background:#fff;border-radius:24px;box-shadow:0 3px #10296113}
+#presets button[aria-pressed=true]{color:white;background:#145fe3;border-color:#145fe3;box-shadow:0 3px #0d48ad}
+#presets button:active{transform:translateY(2px);box-shadow:none}
+.focus #presets{display:none}
+@media(max-height:480px) and (orientation:landscape){
+ #presets{padding:4px 0}
+ #presets button{min-height:36px}
+}
+#numberForm{padding:1.4rem}
+#numberForm p{margin:.75rem 0 1rem;font-weight:600;color:#425675}
+.bounds{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bounds label{display:block;min-width:0}
+.bounds input{font-size:1.1rem}
+#guide h3{margin-bottom:8px}
+.wheel-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#guide .wheel-links a{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-content:center;padding:1.3rem 1.45rem;line-height:1.4;color:var(--ink);background:#e6f5ff;border:2px solid #cce6fa;border-radius:20px}
+#guide .wheel-links a.food{background:#fff5de;border-color:#ffe7af}
+#guide .wheel-links a.names{background:#efebff;border-color:#dfd5ff}
+#guide .wheel-links a::after{content:'→';grid-column:2;grid-row:1/3;font-size:1.5rem}
+#guide .wheel-links a:is(:hover,:focus-visible){border-color:var(--ink)}
+.wheel-links strong{font-size:1.25rem;font-weight:900;letter-spacing:-.025em}
+.wheel-links span{font-size:1rem;font-weight:600;color:#354967}
+@media(max-width:760px){
+ .wheel-links{grid-template-columns:1fr;gap:10px}
+ #guide .wheel-links a{padding:1rem}
+}
 </style>
 
 
@@ -271,7 +304,7 @@ with others.
 
 The OFL allows the licensed fonts to be used, studied, modified and
 redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded, 
+fonts, including any derivative works, can be bundled, embedded,
 redistributed and/or sold with any software provided that any reserved
 names are not used by derivative works. The fonts and derivatives,
 however, cannot be released under any other type of license. The
@@ -345,7 +378,7 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 </script></head>
-<body>
+<body data-wheel="names">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
  <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
  <symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 9l6 6m0-6-6 6"/></symbol>
@@ -417,19 +450,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </div>
 <article id="guide" aria-labelledby="guide-title">
  <h1 id="guide-title">Spin the Wheel <span>Free Random Name Picker</span></h1>
- <p class="lead">Who presents first? Where should we eat? Put each name or choice on its own line and let the wheel decide.</p>
- <h2>How to pick a winner</h2>
+ <p class="lead">Who presents first? Who wins the next prize? Turn a class roster or giveaway list into a wheel of names. Each person gets one slice, and you can remove each winner as you go.</p>
+ <h2>How to pick names without repeats</h2>
  <ol class="steps">
-  <li><svg aria-hidden="true"><use href="#list"/></svg><h3>Add your entries</h3><p>Open <b>Entries</b> and replace the sample names with your list. You can paste a whole column from a spreadsheet.</p></li>
-  <li><svg aria-hidden="true"><use href="#clock"/></svg><h3>Spin at your pace</h3><p>Use the settings button to choose a spin time from 1 to 60 seconds. Tap anywhere on the wheel or press Space to spin.</p></li>
-  <li><svg aria-hidden="true"><use href="#award"/></svg><h3>Draw another winner</h3><p>Choose <b>Remove</b> to leave the winner out of the next round, or <b>Close</b> to keep everyone in the draw.</p></li>
+  <li><svg aria-hidden="true"><use href="#list"/></svg><h3>Paste your list</h3><p>In <b>Entries</b>, replace the samples with one name per line. You can paste a spreadsheet column. Check flagged names before you spin.</p></li>
+  <li><svg aria-hidden="true"><use href="#clock"/></svg><h3>Set the timer</h3><p>Choose 1 to 60 seconds in <b>Spin settings</b>. Try 5 seconds for a classroom turn or 15 for a prize draw. Tap the wheel to start.</p></li>
+  <li><svg aria-hidden="true"><use href="#award"/></svg><h3>Remove each winner</h3><p>Choose <b>Remove</b> after each spin to leave that person out of the next draw. <b>Close</b> keeps them on the wheel.</p></li>
  </ol>
+ <section class="related" aria-labelledby="more-wheels">
+  <h2 id="more-wheels">More wheels to spin</h2>
+  <div class="wheel-links">
+   <a href="number-wheel/" class="numbers"><strong>Random number wheel</strong><span>Spin 1–10, 1–100 or your own range.</span></a>
+   <a href="food-wheel/" class="food"><strong>What should I eat?</strong><span>Pick dinner from a ready-made food wheel.</span></a>
+  </div>
+ </section>
  <section aria-labelledby="questions">
   <h2 id="questions">Frequently asked questions</h2>
   <details><summary>Does each name have the same chance?</summary><p>Yes. Spin uses your browser’s random number generator to select one entry before the wheel starts moving. With ten names, each has a 1 in 10 chance. Changing the spin time only changes how long you wait.</p></details>
-  <details><summary>How do I spin a number wheel from 1 to 100?</summary><p>Copy any list you want to keep first. In <b>Entries</b>, choose <b>Clear</b> to reveal <b>Quick fill</b>, then tap <b>1–100</b>. For a class of 32 students, choose <b>Custom</b>, enter 32 and select <b>Fill</b>.</p></details>
+  <details><summary>Can I use the wheel spinner in class?</summary><p>Yes. For a reading rotation, paste your roster and choose <b>Remove</b> after each turn. If you project the wheel, use first names or initials and collapse the entries panel. When one name remains, that student goes last.</p></details>
   <details><summary>What if two students have the same name?</summary><p>Add a last initial, like Alex R. and Alex T., so each student gets a slice. Spin flags repeated names even if the capitalization or spacing differs. For accidental copies, <b>Remove duplicates</b> keeps the first spelling.</p></details>
-  <details><summary>How can I pick several winners without repeats?</summary><p>Spin once per prize and select <b>Remove</b> after each draw. If only one entry remains, that person is the last pick. Open <b>Results</b> to see past draws. On a phone, tap <b>Entries</b> first.</p></details>
+  <details><summary>How do I draw three giveaway winners?</summary><p>Decide the prize order first. For three prizes and 20 names, spin with 20, 19 and then 18 names by removing each winner. Open <b>Results</b> to check the order, newest first. On a phone, tap <b>Entries</b> first.</p></details>
   <details><summary>Where are my names and results saved?</summary><p>Spin saves your list and results in this browser when local storage is available. They don’t travel with the link. On a shared device, clear <b>Entries</b> and <b>Results</b> separately when you finish.</p></details>
  </section>
  <footer><a href="#play">Back to the wheel <span aria-hidden="true">↑</span></a></footer>
@@ -496,6 +536,12 @@ function disc(canvas,entries,selected=-1){
   const n=entries.length;
   if(!n)return;
   const arc=circle/n;
+  // Short ticket numbers can use the wider outer edge on crowded wheels.
+  const tickets=n>=36&&entries.every(value=>/^\d{1,4}$/.test(value));
+  const labelRadius=tickets?395:309;
+  const textWidth=tickets?142:277;
+  const max=Math.min(84,(tickets?2450:1410)/n);
+  const min=Math.min(31,max);
   g.textAlign='center';g.textBaseline='middle';
   for(let i=0;i<n;i++){
     g.save();
@@ -507,14 +553,12 @@ function disc(canvas,entries,selected=-1){
       g.lineWidth=Math.min(7,155/n);g.strokeStyle='#fff';g.stroke();
     }
     g.clip();
-    const max=Math.min(84,1410/n);
-    const min=Math.min(31,max);
     const font=s=>'900 '+s+'px Nunito, sans-serif';
     let label=entries[i];
     g.font=font(max);
-    const size=Math.max(min,Math.min(max,277*max/Math.max(1,g.measureText(label).width)));
+    const size=Math.max(min,Math.min(max,textWidth*max/Math.max(1,g.measureText(label).width)));
     g.font=font(size);
-    if(g.measureText(label).width>282){
+    if(!tickets&&g.measureText(label).width>282){
       const letters=Array.from(label);
       let a=0,b=letters.length;
       while(b-a>1){
@@ -524,12 +568,13 @@ function disc(canvas,entries,selected=-1){
       }
       label=letters.slice(0,a).join('')+'…';
     }
-    g.fillStyle=ink;g.fillText(label,309,size*.03,282);
+    g.fillStyle=ink;g.fillText(label,labelRadius,size*.03,textWidth+5);
     g.restore();
   }
 }
 
 'use strict';
+const mode=document.body.dataset.wheel;
 // Only load GA4 on the published site.
 function setupAnalytics(){
   if(location.origin!=='https://randompicker.fun'||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
@@ -542,15 +587,31 @@ function setupAnalytics(){
   tag.async=true;
   tag.src='https://www.googletagmanager.com/gtag/js?id='+id;
   document.head.appendChild(tag);
-  return ()=>gtag('event','spin_start');
+  return ()=>gtag('event','spin_start',{wheel_type:mode});
 }
 const trackSpin=setupAnalytics();
 const $=id=>document.getElementById(id);
 const names=$('names'),wheel=$('wheel'),canvas=$('disc'),panel=$('panel'),sheet=$('sheet'),main=document.querySelector('main');
 const mobile=matchMedia('(max-width:760px),(max-width:1000px) and (orientation:portrait),(max-height:480px) and (orientation:landscape)');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const sample=['Alex','Mia','Leo','Zoe','Max','Ava','Finn','Ruby'];
-const key='spin.picker.v1';
+const meals={
+  dinner:['Tacos','Ramen','Pizza','Falafel','Curry','Pho','Sushi','Pasta'],
+  quick:['Wraps','Egg toast','Soup','Omelet','Salad','Noodles','Tuna melt','Fried rice'],
+  takeout:['Pizza','Burgers','Burritos','Sushi','Pad Thai','Dumplings','Kebabs','Bánh mì'],
+  veggie:['Dal','Tofu','Bean tacos','Veg curry','Falafel','Veg pizza','Pesto pasta','Veg chili']
+};
+const range=(start,end)=>Array.from({length:end-start+1},(_,i)=>String(i+start));
+const sample=mode==='food'?meals.dinner:mode==='numbers'?range(1,10):['Alex','Mia','Leo','Zoe','Max','Ava','Finn','Ruby'];
+// Keep existing name lists and history intact when visiting a different wheel.
+const key='spin.picker.v1'+(mode==='names'?'':'.'+mode);
+const presets=[...document.querySelectorAll('#presets [data-set]')].map(button=>{
+  const id=button.dataset.set;
+  return {button,values:mode==='food'?meals[id]:range(1,Number(id))};
+});
+if(mode!=='names')$('sample').textContent=mode==='food'?'Restore dinner ideas':'Restore 1–10';
+if(location.protocol==='file:'){
+  for(const link of document.querySelectorAll('a[href$="/"]'))link.href+='index.html';
+}
 let saved;
 try{saved=JSON.parse(localStorage.getItem(key))}catch{}
 let historyList=Array.isArray(saved?.results)?saved.results:[];
@@ -653,7 +714,12 @@ function buttons(){
   names.readOnly=busy;
   const empty=!names.value.trim();
   if(!empty)clearedNames=null;
-  $('quick').hidden=resultsOpen||!empty;
+  $('quick').hidden=resultsOpen||!empty||mode==='food';
+  for(const {button,values} of presets){
+    button.disabled=busy;
+    button.setAttribute('aria-pressed',String(!duplicates&&entries.length===values.length&&values.every((v,i)=>entries[i]===v)));
+  }
+  if(mode==='numbers')$('chooseRange').disabled=busy;
   if($('quick').hidden)customRange(false);
   $('restore').hidden=resultsOpen||!empty||!clearedNames;
   $('clear').hidden=!resultsOpen&&empty;
@@ -677,6 +743,32 @@ names.addEventListener('selectionchange',revealCaret);
 new ResizeObserver(revealCaret).observe(names);
 $('dedupe').onclick=()=>{updateList(scan(names.value).unique);names.focus()};
 $('sample').onclick=()=>updateList(sample);
+function usePreset(values){
+  if(busy)return;
+  const previous=names.value;
+  tab(false);
+  updateList(values);
+  if(previous.trim()&&previous!==names.value){
+    notify(mode==='food'?'Menu updated':'Range updated',()=>updateList(previous.split('\n')));
+  }
+}
+for(const {button,values} of presets)button.onclick=()=>usePreset(values);
+if(mode==='numbers'){
+  const from=$('rangeMin'),to=$('rangeMax');
+  $('chooseRange').onclick=()=>$('numberRange').showModal();
+  from.oninput=to.oninput=()=>to.setCustomValidity('');
+  $('numberForm').onsubmit=e=>{
+    e.preventDefault();
+    const a=from.valueAsNumber,b=to.valueAsNumber;
+    if(b<=a||b-a>=1000){
+      to.setCustomValidity(b<=a?'Choose an end greater than the start.':'Choose at most 1,000 numbers.');
+      to.reportValidity();
+      return;
+    }
+    $('numberRange').close();
+    usePreset(range(a,b));
+  };
+}
 function customRange(open){
   $('rangeForm').hidden=!open;
   $('ranges').hidden=open;
@@ -688,7 +780,7 @@ $('custom').onclick=()=>customRange($('rangeForm').hidden);
 function fillNumbers(count){
   if(busy||resultsOpen||names.value.trim()||!Number.isInteger(count)||count<2||count>1000)return;
   $('lastNumber').blur();
-  updateList(Array.from({length:count},(_,i)=>String(i+1)));
+  updateList(range(1,count));
   if(sheet.open)sheet.close();
   wheel.focus({preventScroll:true});
 }
