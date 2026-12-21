@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e7f7ff">
+<title>Spin the Wheel – Free Random Name Picker &amp; Wheel Spinner</title>
+<meta name="description" content="Spin the wheel to pick a random name, number or winner. Paste your list, set the spin time and remove winners between rounds. Free to use, no sign-up.">
+<link rel="canonical" href="https://phamthaibinhan1.github.io/spin/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spin.">
+<meta property="og:title" content="Spin the Wheel – Free Random Name Picker">
+<meta property="og:description" content="Add names or numbers, spin the wheel and pick a winner. Remove winners as you go to give everyone a turn.">
+<meta property="og:url" content="https://phamthaibinhan1.github.io/spin/">
+<meta property="og:image" content="https://phamthaibinhan1.github.io/spin/spin-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spin with eight names on a pastel wheel and a red pointer on Leo">
+<meta name="twitter:card" content="summary_large_image">
+<link href="spin.svg" rel="icon">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<script src="wheel.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+ <symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 9l6 6m0-6-6 6"/></symbol>
+ <symbol id="settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.4"/><path d="M10 2h4l.7 2.6 1.8.9 2.5-.8 2.3 3.6-1.9 2V13.7l1.9 2-2.3 3.6-2.5-.8-1.8.9L14 22h-4l-.7-2.6-1.8-.9-2.5.8-2.3-3.6 1.9-2v-3.4l-1.9-2L5 4.7l2.5.8 1.8-.9Z"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+ <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/></symbol>
+ <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+ <symbol id="mix" viewBox="0 0 24 24"><path d="M2 6h3c6 0 7 12 13 12h4m-4-4 4 4-4 4M2 18h3c2 0 3.3-1.4 4.5-3m5-6C16 6.5 17 6 19 6h3m-4-4 4 4-4 4"/></symbol>
+ <symbol id="bin" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15m-9 4v7m4-7v7"/></symbol>
+ <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h.4M3 12h.4M3 18h.4"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="8.5"/><path d="M12 5V2m-3 0h6m3.5 5 1.7-1.8M12 9v5l3 1.5"/></symbol>
+ <symbol id="award" viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 6H2q0 7 6 6m10-6h4q0 7-6 6m-4 3v5m-4 1h8"/></symbol>
+</svg>
+<div id="play">
+<header>
+ <div class="brand"><img src="spin.svg" alt="">Spin<span>.</span></div>
+ <nav aria-label="Options">
+  <button class="icon" id="sound" aria-label="Sound" aria-pressed="true" title="Mute"><svg><use href="#speaker"/></svg></button>
+  <button class="icon" id="config" aria-label="Spin settings" title="Spin settings"><svg><use href="#settings"/></svg></button>
+  <button class="icon" id="fullscreen" aria-label="Full screen" title="Full screen"><svg><use href="#expand"/></svg></button>
+ </nav>
+</header>
+<main>
+ <section id="stage" aria-label="Spinning wheel">
+  <button id="wheel" aria-label="Spin the wheel">
+   <canvas id="disc" width="1000" height="1000" aria-hidden="true"></canvas>
+   <span id="hub">Spin</span>
+   <svg id="pointer" viewBox="0 0 90 90" aria-hidden="true"><path d="M13 36 65 6Q82-2 82 16V74Q82 92 65 84L13 54Q-2 45 13 36Z"/></svg>
+  </button>
+ </section>
+ <div id="mobile">
+  <button id="edit"><svg><use href="#list"/></svg>Entries <span class="count">8</span></button>
+  <button id="time"><svg><use href="#clock"/></svg><span>10 sec</span><svg class="small"><use href="#chevron"/></svg></button>
+ </div>
+ <button id="reopen" hidden><svg><use href="#list"/></svg>Entries <span class="count">8</span></button>
+ <aside id="panel" aria-label="Wheel controls">
+  <div class="tabs">
+   <button id="entries" aria-pressed="true">Entries <span class="count">8</span></button>
+   <button id="results" aria-pressed="false">Results</button>
+   <button id="collapse" class="icon" aria-label="Collapse panel" title="Collapse panel"><svg><use href="#chevron"/></svg></button>
+  </div>
+  <div id="editor">
+   <div id="dots" aria-hidden="true"></div>
+   <textarea wrap="off" id="names" rows="8" aria-label="Entries, one per line" aria-describedby="warning" spellcheck="false" placeholder="One entry per line"></textarea>
+  </div>
+  <div id="history" hidden><ol></ol><p>No results yet. Spin to pick a winner!</p></div>
+  <div id="warning" role="status" hidden><span></span><button id="dedupe">Remove duplicates</button></div>
+  <div id="quick" hidden>
+   <div class="heading"><strong>Quick fill</strong><button id="custom" aria-expanded="false" aria-controls="rangeForm">Custom</button></div>
+   <div id="ranges">
+    <button value="10">1–10</button><button value="20">1–20</button>
+    <button value="50">1–50</button><button value="100">1–100</button>
+   </div>
+   <form id="rangeForm" hidden>
+    <label for="lastNumber">1 to</label>
+    <input type="number" inputmode="numeric" id="lastNumber" min="2" max="1000" required placeholder="2–1000" enterkeyhint="done">
+    <button class="primary">Fill</button>
+   </form>
+  </div>
+  <div class="tools">
+   <button id="shuffle"><svg><use href="#mix"/></svg>Shuffle</button>
+   <button id="sample" hidden>Try sample names</button>
+   <button id="restore" hidden>Undo</button>
+   <button id="clear" class="danger"><svg><use href="#bin"/></svg>Clear</button>
+  </div>
+ </aside>
+</main>
+</div>
+<article id="guide" aria-labelledby="guide-title">
+ <h1 id="guide-title">Spin the Wheel <span>Free Random Name Picker</span></h1>
+ <p class="lead">Who presents first? Where should we eat? Put each name or choice on its own line and let the wheel decide.</p>
+ <h2>How to pick a winner</h2>
+ <ol class="steps">
+  <li><svg aria-hidden="true"><use href="#list"/></svg><h3>Add your entries</h3><p>Open <b>Entries</b> and replace the sample names with your list. You can paste a whole column from a spreadsheet.</p></li>
+  <li><svg aria-hidden="true"><use href="#clock"/></svg><h3>Spin at your pace</h3><p>Use the settings button to choose a spin time from 1 to 60 seconds. Tap anywhere on the wheel or press Space to spin.</p></li>
+  <li><svg aria-hidden="true"><use href="#award"/></svg><h3>Draw another winner</h3><p>Choose <b>Remove</b> to leave the winner out of the next round, or <b>Close</b> to keep everyone in the draw.</p></li>
+ </ol>
+ <section aria-labelledby="questions">
+  <h2 id="questions">Frequently asked questions</h2>
+  <details><summary>Does each name have the same chance?</summary><p>Yes. Spin uses your browser’s random number generator to select one entry before the wheel starts moving. With ten names, each has a 1 in 10 chance. Changing the spin time only changes how long you wait.</p></details>
+  <details><summary>How do I spin a number wheel from 1 to 100?</summary><p>Copy any list you want to keep first. In <b>Entries</b>, choose <b>Clear</b> to reveal <b>Quick fill</b>, then tap <b>1–100</b>. For a class of 32 students, choose <b>Custom</b>, enter 32 and select <b>Fill</b>.</p></details>
+  <details><summary>What if two students have the same name?</summary><p>Add a last initial, like Alex R. and Alex T., so each student gets a slice. Spin flags repeated names even if the capitalization or spacing differs. For accidental copies, <b>Remove duplicates</b> keeps the first spelling.</p></details>
+  <details><summary>How can I pick several winners without repeats?</summary><p>Spin once per prize and select <b>Remove</b> after each draw. If only one entry remains, that person is the last pick. Open <b>Results</b> to see past draws. On a phone, tap <b>Entries</b> first.</p></details>
+  <details><summary>Where are my names and results saved?</summary><p>Spin saves your list and results in this browser when local storage is available. They don’t travel with the link. On a shared device, clear <b>Entries</b> and <b>Results</b> separately when you finish.</p></details>
+ </section>
+ <footer><a href="#play">Back to the wheel <span aria-hidden="true">↑</span></a></footer>
+</article>
+<dialog id="sheet" aria-label="Entries and results"></dialog>
+<dialog id="preferences" aria-labelledby="prefsTitle">
+ <form id="prefs">
+  <div class="heading"><h2 id="prefsTitle">Spin settings</h2><button type="button" class="icon dismiss" aria-label="Close"><svg><use href="#x"/></svg></button></div>
+  <fieldset><legend>Spin time</legend><div id="choices"></div></fieldset>
+  <label for="seconds">Custom time <small>1–60 seconds</small></label>
+  <input id="seconds" type="number" inputmode="numeric" min="1" max="60" step="1" required>
+  <button class="primary">Save</button>
+ </form>
+</dialog>
+<dialog id="winner" aria-labelledby="winTitle picked">
+ <div class="award"><svg><use href="#award"/></svg></div>
+ <h2 id="winTitle">We have a winner!</h2>
+ <p id="picked"></p>
+ <div class="actions"><button class="dismiss">Close</button><button class="danger" id="remove"><svg><use href="#bin"/></svg>Remove</button></div>
+ <div id="confetti" aria-hidden="true"></div>
+</dialog>
+<div id="toast" role="status" hidden><span></span><button id="undo">Undo</button></div>
+</body></html>
