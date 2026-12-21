@@ -530,6 +530,21 @@ function disc(canvas,entries,selected=-1){
 }
 
 'use strict';
+// Only load GA4 on the published site.
+function setupAnalytics(){
+  if(location.origin!=='https://randompicker.fun'||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
+  const id='G-Y7RGGPD1DW';
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){window.dataLayer.push(arguments)}
+  gtag('js',new Date());
+  gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false});
+  const tag=document.createElement('script');
+  tag.async=true;
+  tag.src='https://www.googletagmanager.com/gtag/js?id='+id;
+  document.head.appendChild(tag);
+  return ()=>gtag('event','spin_start');
+}
+const trackSpin=setupAnalytics();
 const $=id=>document.getElementById(id);
 const names=$('names'),wheel=$('wheel'),canvas=$('disc'),panel=$('panel'),sheet=$('sheet'),main=document.querySelector('main');
 const mobile=matchMedia('(max-width:760px),(max-width:1000px) and (orientation:portrait),(max-height:480px) and (orientation:landscape)');
@@ -860,6 +875,7 @@ function spin(){
   const startTime=performance.now(),duration=seconds*1000;
   let last=pointed(start,n),tick=-100,kick=-100;
   busy=true;buttons();wheel.classList.add('running');
+  trackSpin?.();
   function frame(now){
     const t=Math.max(0,Math.min(1,(now-startTime)/duration));
     const a=start+distance*easing(t);
