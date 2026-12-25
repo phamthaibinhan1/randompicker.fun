@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e6f7ff">
+<title>Finger Picker – Who Goes First? Random Finger Chooser</title>
+<meta name="description" content="Touch and hold the screen together to pick one person at random. Choose who goes first, who starts a game or who takes a turn. No names to enter.">
+<link rel="canonical" href="https://randompicker.fun/finger-picker/">
+<meta property="og:url" content="https://randompicker.fun/finger-picker/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Finger Picker – Who Goes First? Random Finger Chooser">
+<meta property="og:description" content="Touch and hold the screen together to pick one person at random. Choose who goes first, who starts a game or who takes a turn. No names to enter.">
+<meta property="og:image" content="https://randompicker.fun/finger-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="finger.css">
+<script defer src="../common.js"></script>
+<script defer src="finger.js"></script>
+<script defer src="../controls.js"></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://randompicker.fun/finger-picker/#page","url":"https://randompicker.fun/finger-picker/","name":"Finger Picker – Who Goes First? Random Finger Chooser","description":"Touch and hold the screen together to pick one person at random. Choose who goes first, who starts a game or who takes a turn. No names to enter.","inLanguage":"en","isPartOf":{"@id":"https://randompicker.fun/#site","name":"Spin","url":"https://randompicker.fun/"}}</script>
+</head>
+<body data-wheel="finger">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+ <symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 9l6 6m0-6-6 6"/></symbol>
+ <symbol id="settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.4"/><path d="M10 2h4l.7 2.6 1.8.9 2.5-.8 2.3 3.6-1.9 2V13.7l1.9 2-2.3 3.6-2.5-.8-1.8.9L14 22h-4l-.7-2.6-1.8-.9-2.5.8-2.3-3.6 1.9-2v-3.4l-1.9-2L5 4.7l2.5.8 1.8-.9Z"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+ <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/></symbol>
+ <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+ <symbol id="mix" viewBox="0 0 24 24"><path d="M2 6h3c6 0 7 12 13 12h4m-4-4 4 4-4 4M2 18h3c2 0 3.3-1.4 4.5-3m5-6C16 6.5 17 6 19 6h3m-4-4 4 4-4 4"/></symbol>
+ <symbol id="bin" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15m-9 4v7m4-7v7"/></symbol>
+ <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h.4M3 12h.4M3 18h.4"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="8.5"/><path d="M12 5V2m-3 0h6m3.5 5 1.7-1.8M12 9v5l3 1.5"/></symbol>
+ <symbol id="award" viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 6H2q0 7 6 6m10-6h4q0 7-6 6m-4 3v5m-4 1h8"/></symbol>
+</svg>
+<div id="play">
+<header>
+ <a href="../" class="brand" aria-label="Spin home"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="17" r="14" fill="#82dbff" stroke-width="3"/><circle cx="21" cy="17" r="8" fill="#ffda52" stroke-width="2.5"/><path fill="white" stroke-width="3" stroke-linejoin="round" d="M20 43 9 31q-2-6 4-5l5 4V17a3 3 0 0 1 6 0v7q4-2 7 1 4-1 6 2 9 0 2 16Z"/></svg> Finger<span>.</span></a>
+ <nav aria-label="Options"><button id="open-games" class="icon" aria-label="Games" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+ <button class="icon" id="sound" aria-label="Sound" aria-pressed="true"><svg><use href="#speaker"/></svg></button>
+ <button class="icon" id="fullscreen" aria-label="Full screen"><svg><use href="#expand"/></svg></button>
+ </nav>
+</header>
+<main id="pad" aria-label="Finger picker play area">
+ <div id="welcome">
+ <svg viewBox="0 0 300 240" aria-hidden="true" class="hand">
+ <g stroke="#0a1943" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+ <g fill="#ffda52"><path d="M48 59q4 20 19 22-15 3-19 22-3-19-18-22 15-2 18-22Z"/><path d="M242 98q3 15 16 18-13 3-16 18-3-15-15-18 12-3 15-18Z"/></g>
+ <circle cx="72" cy="175" r="13" fill="#ff95ae"/><circle cx="227" cy="53" r="10" fill="#91f2ce"/>
+ <circle cx="139" cy="89" r="69" fill="#9cd7ff" stroke="none"/>
+ <circle cx="139" cy="84" r="69" fill="#fff"/>
+ <circle cx="139" cy="84" r="55" fill="#82dbff"/>
+ <circle cx="139" cy="84" r="37" fill="#ffda52"/>
+ <path d="M139 61v-7m-23 19-6-5m52 5 6-5" fill="none"/>
+ <g transform="rotate(-13 159 147)">
+ <path d="M124 195c-13-16-32-41-28-51q7-16 21-5l15 13V92c0-22 29-22 29 0v34q8-13 25-1 14-6 24 7 19-1 19 19 1 30-17 49H131Z" fill="#bad3ed" stroke="none" transform="translate(0 6)"/>
+ <path d="M124 195c-13-16-32-41-28-51q7-16 21-5l15 13V92c0-22 29-22 29 0v34q8-13 25-1 14-6 24 7 19-1 19 19 1 30-17 49H131Z" fill="#fff"/>
+ <path d="M161 126v13m25-14v15m24-8v12" fill="none"/>
+ <rect x="122" y="191" width="94" height="29" rx="10" fill="#ff8196"/><circle cx="199" cy="205" r="4" fill="#0a1943" stroke="none"/>
+ </g></g></svg>
+ <h2>Who goes first?</h2>
+ <p id="how">Each player holds one finger on the screen.</p>
+ </div>
+ <div id="spots"></div>
+ <div id="call" role="status"></div>
+ <div id="countdown" aria-hidden="true"></div>
+ <div id="foot"><span id="players">2+ players</span><button id="again" hidden>Play again</button></div>
+</main></div>
+<article id="guide" aria-labelledby="guide-title">
+ <h1 id="guide-title">Finger Picker <span>Choose who goes first</span></h1>
+ <p class="lead">Put your phone flat on the table. Each person touches the blue area with one finger and holds still. Once two fingers are down, the picker waits 1.5 seconds before counting down from three. A crown marks the winner.</p>
+ <h2>Can someone join during the countdown?</h2>
+ <p>Yes. Adding or lifting a finger restarts the 1.5-second pause and the countdown. Each active finger gets an equal chance. Lift all fingers after the draw, then touch again for another round.</p>
+ <h2>How many people can play?</h2>
+ <p>It depends on how many touches your screen detects. Check that everyone has a ring. If your phone uses multi-finger gestures, try a smaller group or use the Name Wheel.</p>
+ <h2>Can I use a mouse?</h2>
+ <p>Click once per player to place a ring. Click a ring to remove it before the countdown ends. The newest ring restarts the timer.</p>
+ <section class="related" aria-labelledby="more-wheels"><h2 id="more-wheels">More ways to pick</h2>
+ <div class="wheel-links">   <a href="../" class="names"><strong>Random name picker</strong><span>Draw names without repeats.</span></a>
+   <a href="../number-wheel/" class="numbers"><strong>Random number wheel</strong><span>Spin 1–10, 1–100 or your own range.</span></a>
+   <a href="../food-wheel/" class="food"><strong>What should I eat?</strong><span>Pick dinner from a ready-made food wheel.</span></a>
+   <a href="../coin-flip/" class="coin-link"><strong>Flip a coin</strong><span>Heads, tails or two choices of your own.</span></a>
+   <a href="../dice-roller/" class="dice-link"><strong>Dice roller</strong><span>Roll up to six dice and see the total.</span></a>
+   <a href="../team-generator/" class="team-link"><strong>Random team generator</strong><span>Choose captains and split players into balanced teams.</span></a></div></section>
+ <footer><a href="#play">Back to Finger Picker ↑</a></footer>
+</article>
+<dialog id="games" aria-labelledby="games-title">
+  <div class="games-heading">
+    <h2 id="games-title">Games</h2>
+    <button id="games-close" class="close" aria-label="Close games" autofocus>
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg>
+    </button>
+  </div>
+  <div class="game-list">
+    <button data-game="names" data-path="" style="--tint:#e3f5ff">
+      <img alt="" src="../spin.svg">Name Wheel
+    </button>
+    <button data-game="numbers" data-path="number-wheel/" style="--tint:#f0eaff">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <g transform="rotate(-10 24 24)"><rect x="6" y="6" width="36" height="36" rx="10" fill="#c6acff"/>
+          <path stroke-width="4" d="M21 15l-3 18m12-18-3 18m-12-12h18m-18 6h18"/></g>
+      </svg>Number Wheel
+    </button>
+    <button data-game="food" data-path="food-wheel/" style="--tint:#fff0dd">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M6 13Q21-2 41 11L28 42Q27 45 25 42Z" fill="#ffdb79"/>
+        <path d="M5 11Q21-3 42 9Q46 11 43 15Q41 17 38 15Q23 6 10 17Q7 19 5 16T5 11Z" fill="#ff994b"/>
+        <g fill="#ff7069" stroke-width="1.8"><circle cx="19" cy="20" r="3.5"/><circle cx="32" cy="16" r="3.5"/><circle cx="27" cy="30" r="3.5"/></g>
+      </svg>Food Wheel
+    </button>
+    <button data-game="coin" data-path="coin-flip/" style="--tint:#fff7cc">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="26" r="19" fill="#ffad38"/><circle cx="24" cy="22" r="19" fill="#ffda54"/>
+        <circle cx="24" cy="22" r="14" stroke="#e89924" stroke-width="2"/>
+        <path d="m24 12 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" stroke-width="1.9" fill="#fff7bb"/>
+      </svg>Coin Flip
+    </button>
+    <button data-game="dice" data-path="dice-roller/" style="--tint:#ffe9ed">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <g transform="rotate(12 24 24)"><rect x="7" y="8" width="34" height="35" rx="9" fill="#ff7069"/>
+          <rect x="7" y="5" width="34" height="33" rx="9" fill="#ffabb5"/>
+          <g fill="currentColor" stroke="none"><circle cx="16" cy="14" r="3"/><circle cx="32" cy="14" r="3"/><circle cx="24" cy="21.5" r="3"/><circle cx="16" cy="29" r="3"/><circle cx="32" cy="29" r="3"/></g>
+        </g>
+      </svg>Dice Roller
+    </button>
+    <button data-game="finger" data-path="finger-picker/" style="--tint:#ffefcf"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="17" r="14" fill="#82dbff" stroke-width="3"/><circle cx="21" cy="17" r="8" fill="#ffda52" stroke-width="2.5"/><path fill="white" stroke-width="3" stroke-linejoin="round" d="M20 43 9 31q-2-6 4-5l5 4V17a3 3 0 0 1 6 0v7q4-2 7 1 4-1 6 2 9 0 2 16Z"/></svg>Finger Picker</button>
+    <button data-game="teams" data-path="team-generator/" style="--tint:#dcfaef"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#80d0ff" d="M21 41a12.5 12.5 0 0 1 25 0Z"/><circle fill="#80d0ff" cx="33" cy="17" r="9"/><path fill="#89f1bf" d="M2 41a13 13 0 0 1 26 0Z"/><circle fill="#89f1bf" cx="15" cy="17" r="9"/></svg>Team Generator</button>
+  </div>
+
+</dialog>
+</body></html>
