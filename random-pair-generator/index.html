@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e6f7ff">
+<title>Random Pair Generator – Pair Names From a List</title>
+<meta name="description" content="Paste a list of names to make random pairs for class or doubles. See who sits out when the count is odd, copy the results or pair again. Free, no sign-up.">
+<link rel="canonical" href="https://randompicker.fun/random-pair-generator/">
+<meta property="og:url" content="https://randompicker.fun/random-pair-generator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Random Pair Generator – Pair Names From a List">
+<meta property="og:description" content="Paste a list of names to make random pairs for class or doubles. See who sits out when the count is odd, copy the results or pair again. Free, no sign-up.">
+<meta property="og:image" content="https://randompicker.fun/pairs-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Random Pair Generator showing three pairs of players linked by handshakes">
+<meta property="og:site_name" content="Spin">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../team-generator/teams.css">
+<link rel="stylesheet" href="pairs.css">
+<script defer src="../common.js"></script>
+<script defer src="../controls.js?v=pairs"></script>
+<script defer src="pairs.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://randompicker.fun/random-pair-generator/#page","url":"https://randompicker.fun/random-pair-generator/","name":"Random Pair Generator – Pair Names From a List","description":"Paste a list of names to make random pairs for class or doubles. See who sits out when the count is odd, copy the results or pair again. Free, no sign-up.","inLanguage":"en","isPartOf":{"@id":"https://randompicker.fun/#site","name":"Spin","url":"https://randompicker.fun/"}}</script>
+</head>
+<body data-wheel="pairs">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+ <symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 9l6 6m0-6-6 6"/></symbol>
+ <symbol id="settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.4"/><path d="M10 2h4l.7 2.6 1.8.9 2.5-.8 2.3 3.6-1.9 2V13.7l1.9 2-2.3 3.6-2.5-.8-1.8.9L14 22h-4l-.7-2.6-1.8-.9-2.5.8-2.3-3.6 1.9-2v-3.4l-1.9-2L5 4.7l2.5.8 1.8-.9Z"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+ <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/></symbol>
+ <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+ <symbol id="mix" viewBox="0 0 24 24"><path d="M2 6h3c6 0 7 12 13 12h4m-4-4 4 4-4 4M2 18h3c2 0 3.3-1.4 4.5-3m5-6C16 6.5 17 6 19 6h3m-4-4 4 4-4 4"/></symbol>
+ <symbol id="bin" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15m-9 4v7m4-7v7"/></symbol>
+ <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h.4M3 12h.4M3 18h.4"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="8.5"/><path d="M12 5V2m-3 0h6m3.5 5 1.7-1.8M12 9v5l3 1.5"/></symbol>
+ <symbol id="award" viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 6H2q0 7 6 6m10-6h4q0 7-6 6m-4 3v5m-4 1h8"/></symbol>
+</svg>
+<template id="hand"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#081a44" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"><path fill="#ffcd37" d="m5 24 6-13 10 3 5-1 9 2 7 10-11 12q-2 2-5 0L12 31Z"/><path fill="#ffdf58" d="M37 13 27 11q-3-1-6 2l-6 6q-2 3 1 5 2 2 5-1l5-4 12 10 6-6Z"/><path d="m25 20 11 9q2 2-1 5l-8-6m5 4q1 3-3 4l-6-5"/><path fill="#ffdd68" d="M13 29q2-3 5 0 3-1 5 3 4 1 1 5-3 4-6 0-4 0-4-3-4-1-1-5Z"/><path d="m18 29-4 5m9-2-5 5"/><path fill="#51abff" d="m2 23 7-14 7 4-7 14Zm30-10 7-4 7 14-7 4Z"/></g></svg></template>
+<div id="play">
+<header>
+ <a href="../" class="brand" aria-label="Spin home"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#081a44" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"><path fill="#ffcd37" d="m5 24 6-13 10 3 5-1 9 2 7 10-11 12q-2 2-5 0L12 31Z"/><path fill="#ffdf58" d="M37 13 27 11q-3-1-6 2l-6 6q-2 3 1 5 2 2 5-1l5-4 12 10 6-6Z"/><path d="m25 20 11 9q2 2-1 5l-8-6m5 4q1 3-3 4l-6-5"/><path fill="#ffdd68" d="M13 29q2-3 5 0 3-1 5 3 4 1 1 5-3 4-6 0-4 0-4-3-4-1-1-5Z"/><path d="m18 29-4 5m9-2-5 5"/><path fill="#51abff" d="m2 23 7-14 7 4-7 14Zm30-10 7-4 7 14-7 4Z"/></g></svg> Pairs<span>.</span></a>
+ <nav aria-label="Options">
+ <button class="icon" id="sound" aria-label="Sound" aria-pressed="true"><svg><use href="#speaker"/></svg></button>
+ <button class="icon" id="fullscreen" aria-label="Full screen"><svg><use href="#expand"/></svg></button>
+ <button id="open-games" class="icon" aria-label="Games" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button></nav>
+</header>
+<main id="arena">
+ <div id="scrollTeams"><section id="deck">
+   <div role="status"><h2 id="headline">Ready to pair?</h2><p id="remaining"></p></div>
+   <div id="pool"></div>
+ </section></div>
+ <div id="dock">
+  <button id="entries"><svg><use href="#list"/></svg>Entries <b id="total"></b></button>
+  <div id="draw">
+   <button class="primary" id="shuffle"><svg><use href="#mix"/></svg><span>Pair Up</span></button>
+   <button id="copy" hidden>Copy</button>
+  </div>
+ </div>
+</main></div>
+
+<dialog class="edit" id="roster" aria-labelledby="rosterTitle">
+ <div><h2 id="rosterTitle">Entries</h2><button class="dismiss" aria-label="Cancel"><svg><use href="#x"/></svg></button></div>
+ <label for="players">One name per line</label>
+ <textarea id="players" spellcheck="false" autocomplete="off"></textarea>
+ <div><button id="import">From Name Wheel</button><button id="sampleList">Sample</button><button id="clearList">Clear</button></div>
+ <p role="status" id="entryHint"></p><button id="saveList" class="primary">Done</button>
+</dialog>
+<dialog id="games" aria-labelledby="games-title">
+  <div class="games-heading">
+    <h2 id="games-title">Games</h2>
+    <button id="games-close" class="close" aria-label="Close games" autofocus>
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg>
+    </button>
+  </div>
+  <div class="game-list">
+    <button data-game="names" data-path="" style="--tint:#e3f5ff">
+      <img alt="" src="../spin.svg">Name Wheel
+    </button>
+    <button data-game="numbers" data-path="number-wheel/" style="--tint:#f0eaff">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <g transform="rotate(-10 24 24)"><rect x="6" y="6" width="36" height="36" rx="10" fill="#c6acff"/>
+          <path stroke-width="4" d="M21 15l-3 18m12-18-3 18m-12-12h18m-18 6h18"/></g>
+      </svg>Number Wheel
+    </button>
+    <button data-game="food" data-path="food-wheel/" style="--tint:#fff0dd">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M6 13Q21-2 41 11L28 42Q27 45 25 42Z" fill="#ffdb79"/>
+        <path d="M5 11Q21-3 42 9Q46 11 43 15Q41 17 38 15Q23 6 10 17Q7 19 5 16T5 11Z" fill="#ff994b"/>
+        <g fill="#ff7069" stroke-width="1.8"><circle cx="19" cy="20" r="3.5"/><circle cx="32" cy="16" r="3.5"/><circle cx="27" cy="30" r="3.5"/></g>
+      </svg>Food Wheel
+    </button>
+    <button data-game="coin" data-path="coin-flip/" style="--tint:#fff7cc">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="26" r="19" fill="#ffad38"/><circle cx="24" cy="22" r="19" fill="#ffda54"/>
+        <circle cx="24" cy="22" r="14" stroke="#e89924" stroke-width="2"/>
+        <path d="m24 12 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" stroke-width="1.9" fill="#fff7bb"/>
+      </svg>Coin Flip
+    </button>
+    <button data-game="dice" data-path="dice-roller/" style="--tint:#ffe9ed">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <g transform="rotate(12 24 24)"><rect x="7" y="8" width="34" height="35" rx="9" fill="#ff7069"/>
+          <rect x="7" y="5" width="34" height="33" rx="9" fill="#ffabb5"/>
+          <g fill="currentColor" stroke="none"><circle cx="16" cy="14" r="3"/><circle cx="32" cy="14" r="3"/><circle cx="24" cy="21.5" r="3"/><circle cx="16" cy="29" r="3"/><circle cx="32" cy="29" r="3"/></g>
+        </g>
+      </svg>Dice Roller
+    </button>
+    <button data-game="finger" data-path="finger-picker/" style="--tint:#ffefcf"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="17" r="14" fill="#82dbff" stroke-width="3"/><circle cx="21" cy="17" r="8" fill="#ffda52" stroke-width="2.5"/><path fill="white" stroke-width="3" stroke-linejoin="round" d="M20 43 9 31q-2-6 4-5l5 4V17a3 3 0 0 1 6 0v7q4-2 7 1 4-1 6 2 9 0 2 16Z"/></svg>Finger Picker</button>
+    <button data-game="bomb" data-path="time-bomb/" style="--tint:#e8eaff"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 15q0-6 6-6l5-2" stroke="#e69017" stroke-width="4"/><path fill="#ffdf50" stroke="#ff8b20" stroke-width="2" d="m38 2 2 4 5-2-2 5 3 4-6-1-4 4v-5l-5-3 6-1Z"/><path fill="#6286dc" d="m21 14 2-5 11 4-2 6Z"/><circle cx="21" cy="28" r="16" fill="#233b87"/><path d="m10 25q1-6 7-8" stroke="#99ceff"/><path d="M17 26v4m9-5v4" stroke="white" stroke-width="3"/></svg>Time Bomb</button>
+    <button data-game="teams" data-path="team-generator/" style="--tint:#dcfaef"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#80d0ff" d="M21 41a12.5 12.5 0 0 1 25 0Z"/><circle fill="#80d0ff" cx="33" cy="17" r="9"/><path fill="#89f1bf" d="M2 41a13 13 0 0 1 26 0Z"/><circle fill="#89f1bf" cx="15" cy="17" r="9"/></svg>Team Generator</button><button data-game="pairs" data-path="random-pair-generator/" style="--tint:#fff2d6"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#081a44" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"><path fill="#ffcd37" d="m5 24 6-13 10 3 5-1 9 2 7 10-11 12q-2 2-5 0L12 31Z"/><path fill="#ffdf58" d="M37 13 27 11q-3-1-6 2l-6 6q-2 3 1 5 2 2 5-1l5-4 12 10 6-6Z"/><path d="m25 20 11 9q2 2-1 5l-8-6m5 4q1 3-3 4l-6-5"/><path fill="#ffdd68" d="M13 29q2-3 5 0 3-1 5 3 4 1 1 5-3 4-6 0-4 0-4-3-4-1-1-5Z"/><path d="m18 29-4 5m9-2-5 5"/><path fill="#51abff" d="m2 23 7-14 7 4-7 14Zm30-10 7-4 7 14-7 4Z"/></g></svg>Pairs</button>
+  </div>
+
+</dialog>
+
+<article id="guide" aria-labelledby="guide-title">
+ <h1 id="guide-title">Random Pair Generator <span>Pair up names from one list</span></h1>
+ <p class="lead">Open <b>Entries</b>, paste one name per line and tap <b>Done</b>. Choose <b>Pair Up</b> to match everyone at random. Each row shows two partners. Tap <b>Copy</b> to paste the pairs into a group chat or class notes.</p>
+ <h2>What happens with an odd number of people?</h2>
+ <p>With 11 names you get five pairs and one person marked <b>Unpaired</b>. The extra person is chosen at random and appears at the end of the copied list. If everyone needs a group, open the <a href="../team-generator/">random team generator</a> and choose five teams for 11 people. You’ll get four pairs and one group of three.</p>
+ <h2>How do I pair students for class?</h2>
+ <p>Copy a column of names from your class roster. If two students share a name, add a last initial to each, like Alex B and Alex T. The partner picker checks for duplicate names even if the capitalization differs. For a reading exercise, the person on the left can read first and the person on the right can summarize. Then switch roles.</p>
+ <h2>How do I draw doubles partners?</h2>
+ <p>For eight badminton or pickleball players, tap <b>Pair Up</b> to make four doubles teams. Put the first two pairs on court one and the last two on court two. For singles, treat each row as a match between opponents instead.</p>
+ <h2>Can the same two people be matched again?</h2>
+ <p>Yes. Each draw shuffles the full list and pairs neighboring names. A person appears only once per draw. <b>Pair Again</b> starts a fresh draw, so a previous pairing can come up again. Copy the current round before redrawing if you want to keep it.</p>
+ <h2>Can I reuse my names?</h2>
+ <p>Your list stays in this browser when local storage is available. If you have a list saved in the <a href="../">Name Wheel</a> on this device, choose <b>From Name Wheel</b> in Entries to bring it into Pairs.</p>
+ <section class="related" aria-labelledby="more-wheels">
+  <h2 id="more-wheels">More ways to pick</h2>
+  <div class="wheel-links">   <a href="../" class="names"><strong>Random name picker</strong><span>Draw names without repeats.</span></a>
+   <a href="../number-wheel/" class="numbers"><strong>Random number wheel</strong><span>Spin 1–10, 1–100 or your own range.</span></a>
+   <a href="../food-wheel/" class="food"><strong>What should I eat?</strong><span>Pick dinner from a ready-made food wheel.</span></a>
+   <a href="../coin-flip/" class="coin-link"><strong>Flip a coin</strong><span>Heads, tails or two choices of your own.</span></a>
+   <a href="../dice-roller/" class="dice-link"><strong>Dice roller</strong><span>Roll up to six dice and see the total.</span></a>
+   <a href="../finger-picker/" class="finger-link"><strong>Finger picker</strong><span>Hold one finger each to choose who goes first.</span></a>
+   <a href="../team-generator/" class="team-link"><strong>Random team generator</strong><span>Choose captains and split players into balanced teams.</span></a>
+   <a href="../time-bomb/" class="bomb-link"><strong>Time Bomb</strong><span>Answer a prompt and pass the phone before time runs out.</span></a></div>
+ </section>
+ <footer><a href="#play">Back to Random Pair Generator ↑</a></footer>
+</article>
+</body></html>
