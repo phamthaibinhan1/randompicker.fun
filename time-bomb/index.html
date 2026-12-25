@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e6f7ff">
+<title>Time Bomb Game – Pass the Phone Party Game</title>
+<meta name="description" content="Play Time Bomb with friends on one phone. Pick a category, name something and pass it on before the hidden timer runs out. Free to play, no sign-up.">
+<link rel="canonical" href="https://randompicker.fun/time-bomb/">
+<meta property="og:url" content="https://randompicker.fun/time-bomb/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Time Bomb Game – Pass the Phone Party Game">
+<meta property="og:description" content="Play Time Bomb with friends on one phone. Pick a category, name something and pass it on before the hidden timer runs out. Free to play, no sign-up.">
+<meta property="og:image" content="https://randompicker.fun/bomb-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Time Bomb party game with a smiling blue bomb and a lit fuse">
+<meta property="og:site_name" content="Spin">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="bomb.css">
+<script defer src="../common.js"></script>
+<script defer src="bomb.js"></script>
+<script defer src="../controls.js"></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://randompicker.fun/time-bomb/#page","url":"https://randompicker.fun/time-bomb/","name":"Time Bomb Game – Pass the Phone Party Game","description":"Play Time Bomb with friends on one phone. Pick a category, name something and pass it on before the hidden timer runs out. Free to play, no sign-up.","inLanguage":"en","isPartOf":{"@id":"https://randompicker.fun/#site","name":"Spin","url":"https://randompicker.fun/"}}</script>
+</head>
+<body data-wheel="bomb">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+ <symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 9l6 6m0-6-6 6"/></symbol>
+ <symbol id="settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.4"/><path d="M10 2h4l.7 2.6 1.8.9 2.5-.8 2.3 3.6-1.9 2V13.7l1.9 2-2.3 3.6-2.5-.8-1.8.9L14 22h-4l-.7-2.6-1.8-.9-2.5.8-2.3-3.6 1.9-2v-3.4l-1.9-2L5 4.7l2.5.8 1.8-.9Z"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+ <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/></symbol>
+ <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+ <symbol id="mix" viewBox="0 0 24 24"><path d="M2 6h3c6 0 7 12 13 12h4m-4-4 4 4-4 4M2 18h3c2 0 3.3-1.4 4.5-3m5-6C16 6.5 17 6 19 6h3m-4-4 4 4-4 4"/></symbol>
+ <symbol id="bin" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15m-9 4v7m4-7v7"/></symbol>
+ <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h.4M3 12h.4M3 18h.4"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="8.5"/><path d="M12 5V2m-3 0h6m3.5 5 1.7-1.8M12 9v5l3 1.5"/></symbol>
+ <symbol id="award" viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 6H2q0 7 6 6m10-6h4q0 7-6 6m-4 3v5m-4 1h8"/></symbol>
+</svg>
+<div id="play">
+<header>
+ <a href="../" class="brand" aria-label="Spin home"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 15q0-6 6-6l5-2" stroke="#e69017" stroke-width="4"/><path fill="#ffdf50" stroke="#ff8b20" stroke-width="2" d="m38 2 2 4 5-2-2 5 3 4-6-1-4 4v-5l-5-3 6-1Z"/><path fill="#6286dc" d="m21 14 2-5 11 4-2 6Z"/><circle cx="21" cy="28" r="16" fill="#233b87"/><path d="m10 25q1-6 7-8" stroke="#99ceff"/><path d="M17 26v4m9-5v4" stroke="white" stroke-width="3"/></svg> Bomb<span>.</span></a>
+ <nav aria-label="Options">
+ <button class="icon" id="sound" aria-label="Sound" aria-pressed="true"><svg><use href="#speaker"/></svg></button>
+ <button class="icon" id="fullscreen" aria-label="Full screen"><svg><use href="#expand"/></svg></button>
+ <button id="open-games" class="icon" aria-label="Games" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button></nav>
+</header>
+<main id="party" data-state="ready">
+ <div id="message" role="status" aria-atomic="true">
+  <h2><span id="topic">Name a fruit!</span> <span id="badge" aria-hidden="true">🍎</span></h2>
+  <p id="hint">Say it, then pass the phone.</p>
+ </div>
+ <div id="scene"><svg id="mascot" viewBox="0 0 400 450" aria-hidden="true">
+ <defs>
+  <radialGradient id="shell" cx=".32" cy=".21" r=".85">
+   <stop stop-color="#486bcc"/><stop offset=".48" stop-color="#2c4498"/><stop offset=".85" stop-color="#1d3078"/><stop offset="1" stop-color="#101e54"/>
+  </radialGradient>
+  <linearGradient id="metal"><stop stop-color="#1a317a"/><stop offset=".3" stop-color="#7baeff"/><stop offset=".6" stop-color="#4063bf"/><stop offset="1" stop-color="#172d70"/></linearGradient>
+  <path id="twinkle" d="M0-17Q2-2 14 0 2 2 0 17-2 2-14 0-2-2 0-17" fill="white"/>
+  <g id="eye">
+    <path d="M-30 22C-42-23-8-51 15-32Q39-14 30 19Q5 30-30 22" fill="white" stroke="#081740" stroke-width="5"/>
+    <g class="pupil"><ellipse cx="9" cy="-8" rx="18" ry="24" fill="#0b1742"/><circle cx="15" cy="-20" r="6" fill="white"/></g>
+  </g>
+ </defs>
+ <ellipse class="shadow" fill="#97d5fc" opacity=".76" cx="200" cy="426" rx="100" ry="12"/>
+ <g class="stars"><use href="#twinkle" x="47" y="133"/><use href="#twinkle" transform="translate(66 98) scale(.56)"/><use href="#twinkle" x="363" y="184"/><use href="#twinkle" transform="translate(360 350) scale(.76)"/></g>
+ <g class="float">
+  <g class="shake">
+   <g stroke="#081b4a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="rotate(22 250 107)">
+     <rect x="210" y="89" width="80" height="52" rx="10" fill="url(#metal)"/>
+     <ellipse cx="250" cy="90" rx="39" ry="10" fill="#729eff"/>
+     <ellipse cx="250" cy="90" rx="17" ry="5" fill="#152961" stroke="none"/>
+    </g>
+    <path d="M256 91C262 62 317 111 328 48" stroke-width="22"/>
+    <path d="M256 91C262 62 317 111 328 48" stroke="#ffab31" stroke-width="13"/>
+    <path d="M256 91C262 62 317 111 328 48" stroke="#ffeb85" stroke-dasharray="4 10" stroke-width="10" stroke-linecap="butt"/>
+    <circle cx="200" cy="250" r="147" fill="url(#shell)" stroke-width="6"/>
+   </g>
+   <path d="M67 296C119 385 295 371 340 219A141 141 0 0 1 67 296" fill="#0a1748" opacity=".33"/>
+   <path d="M81 185Q115 113 201 114C215 114 219 126 200 129Q132 139 102 196C89 219 68 213 81 185" fill="#568df0"/>
+   <ellipse cx="125" cy="151" rx="32" ry="9" transform="rotate(-36 125 151)" fill="#b4d9ff"/>
+   <ellipse cx="81" cy="226" rx="7" ry="11" fill="#91bfff"/>
+   <g transform="rotate(-9 200 258)">
+    <g class="brows" stroke="#09163e" stroke-linecap="round" stroke-width="10">
+     <path d="M110 182q19-13 52 9"/><path d="M227 180q27-27 50-21"/>
+    </g>
+    <g class="eyes"><use href="#eye" x="142" y="240"/><use href="#eye" x="253" y="232"/></g>
+    <g fill="#ff809e"><ellipse cx="109" cy="277" rx="19" ry="10"/><ellipse cx="290" cy="265" rx="19" ry="10"/></g>
+    <g class="smile">
+     <path d="M160 286Q205 293 241 270C231 345 185 344 160 286" fill="#0b153e" stroke="#0b153e" stroke-width="6"/>
+     <path d="M183 314Q200 298 224 307Q207 339 183 314" fill="#ff647e"/>
+    </g>
+    <ellipse class="gasp" cx="202" cy="301" rx="17" ry="21" fill="#081538"/>
+    <path class="drop" d="M301 176C259 224 323 224 301 176Z" fill="#77edff" stroke="#112661" stroke-width="3"/>
+   </g>
+  </g>
+  <g transform="translate(328 48)">
+   <g class="spark">
+    <path d="M-9-8-23-36 0-20 17-40 16-16 43-23 27-2 43 11 14 12 20 39-2 18-22 32-17 9-42 4Z" fill="#ff8a16" stroke="#ff8517" stroke-width="5"/>
+    <path d="M-9-3-11-17 2-8 11-23 10-7 26-11 16 1 25 6 9 7 11 20 0 11-14 20-8 6-28 3Z" fill="#ffef57"/>
+    <circle r="7" fill="#fffac0"/>
+   </g>
+   <g class="embers" stroke="#ff8820" stroke-width="6"><path d="M-46-22l-12-9M48-30l7-7M48 26l9 7M-38 24l-7 4"/><path d="M-34-35l-3-6M54-7l4-1" stroke="#ffca26"/></g>
+  </g>
+ </g>
+</svg>
+<svg id="burst" viewBox="0 0 400 400" aria-hidden="true">
+ <g fill="#fff" stroke="#101c50" stroke-width="5">
+  <path d="M62 166C20 93 112 61 140 104 173 7 269 48 264 91 335 59 362 121 338 153 410 175 385 259 341 261 349 316 278 341 250 310 221 386 115 346 127 301 63 342 18 275 55 240 0 231 3 172 62 166Z"/>
+  <path fill="#ff7461" d="M84 159 46 68 141 121 165 23 205 99 286 28 273 126 376 85 314 168 393 200 316 231 379 309 270 276 287 373 210 293 143 375 134 282 27 327 88 239 7 205Z"/>
+  <path stroke="none" fill="#ffdc46" d="M110 162 93 124 153 154 170 86 200 146 257 83 247 166 323 134 279 198 337 219 267 234 322 277 237 248 255 315 203 255 162 316 151 244 83 281 121 224 46 202Z"/>
+  <text x="200" y="234" font-size="96" letter-spacing="-6" font-weight="1000" transform="rotate(-9 200 200)" text-anchor="middle" stroke-width="16" paint-order="stroke">BOOM!</text>
+ </g>
+</svg>
+</div>
+ <div id="deck">
+  <button id="categories" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M6 19 3 18 7 3l8 2"/><rect x="9" y="6" width="12" height="16" rx="2" fill="currentColor"/></svg>Categories<svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button>
+  <button id="new-topic"><svg viewBox="0 0 24 24"><path d="M3 6h2c6 0 8 12 13 12h3m-3-3 3 3-3 3M3 18h2q2 0 4-3m5-7q2-2 4-2h3m-3-3 3 3-3 3"/></svg>New topic</button>
+  <button id="start"><svg viewBox="0 0 24 24"><path d="M6 3v18l15-9Z" fill="currentColor"/></svg><span>Start</span></button>
+ </div>
+</main></div>
+<dialog id="topics" aria-labelledby="topic-title">
+ <div class="games-heading"><h2 id="topic-title">Categories</h2><button class="dismiss" aria-label="Close categories"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+ <form id="custom">
+  <input id="question" placeholder="Write your own topic" maxlength="56" aria-label="Custom topic" autocomplete="off" required>
+  <button disabled>Use</button>
+ </form>
+ <div id="choices-list"></div>
+</dialog>
+<article id="guide" aria-labelledby="guide-title">
+ <h1 id="guide-title">Time Bomb <span>Pass the phone party game</span></h1>
+ <p class="lead">Gather two or more people around one phone. Choose a topic and tap Start. Give one answer out loud and hand the phone to the next player. Whoever holds it when the bomb goes off loses the round.</p>
+ <h2>How do we play a round?</h2>
+ <p>Try “Name a fruit!” The first player says “apple”, the next says “mango” and the third says “pear”. Keep the same topic for the whole round. If someone repeats an answer, they keep the phone until they think of a new one. Your group checks the answers. The game uses no microphone.</p>
+ <h2>When will it go off?</h2>
+ <p>Each round lasts between 15 and 45 seconds. The timer stays hidden, and the bomb can look nervous even when you have plenty of time left. You can play with the sound off and watch for the big BOOM!</p>
+ <h2>Can I write my own topic?</h2>
+ <p>Open Categories and type a prompt, then tap Use. Try “Name something in this room” or “Name a song we all know”. For classic hot potato, choose Pass only and skip the questions.</p>
+ <h2>Playing on a computer?</h2>
+ <p>Keep the screen where everyone can see it. Pass a soft toy instead of the phone. Use the <a href="../finger-picker/">finger picker</a> to decide who starts the next round.</p>
+ <section class="related" aria-labelledby="more-wheels"><h2 id="more-wheels">More ways to pick</h2>
+ <div class="wheel-links">   <a href="../" class="names"><strong>Random name picker</strong><span>Draw names without repeats.</span></a>
+   <a href="../number-wheel/" class="numbers"><strong>Random number wheel</strong><span>Spin 1–10, 1–100 or your own range.</span></a>
+   <a href="../food-wheel/" class="food"><strong>What should I eat?</strong><span>Pick dinner from a ready-made food wheel.</span></a>
+   <a href="../coin-flip/" class="coin-link"><strong>Flip a coin</strong><span>Heads, tails or two choices of your own.</span></a>
+   <a href="../dice-roller/" class="dice-link"><strong>Dice roller</strong><span>Roll up to six dice and see the total.</span></a>
+   <a href="../finger-picker/" class="finger-link"><strong>Finger picker</strong><span>Hold one finger each to choose who goes first.</span></a>
+   <a href="../team-generator/" class="team-link"><strong>Random team generator</strong><span>Choose captains and split players into balanced teams.</span></a></div></section>
+ <footer><a href="#play">Back to Time Bomb ↑</a></footer>
+</article>
+<dialog id="games" aria-labelledby="games-title">
+  <div class="games-heading">
+    <h2 id="games-title">Games</h2>
+    <button id="games-close" class="close" aria-label="Close games" autofocus>
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg>
+    </button>
+  </div>
+  <div class="game-list">
+    <button data-game="names" data-path="" style="--tint:#e3f5ff">
+      <img alt="" src="../spin.svg">Name Wheel
+    </button>
+    <button data-game="numbers" data-path="number-wheel/" style="--tint:#f0eaff">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <g transform="rotate(-10 24 24)"><rect x="6" y="6" width="36" height="36" rx="10" fill="#c6acff"/>
+          <path stroke-width="4" d="M21 15l-3 18m12-18-3 18m-12-12h18m-18 6h18"/></g>
+      </svg>Number Wheel
+    </button>
+    <button data-game="food" data-path="food-wheel/" style="--tint:#fff0dd">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M6 13Q21-2 41 11L28 42Q27 45 25 42Z" fill="#ffdb79"/>
+        <path d="M5 11Q21-3 42 9Q46 11 43 15Q41 17 38 15Q23 6 10 17Q7 19 5 16T5 11Z" fill="#ff994b"/>
+        <g fill="#ff7069" stroke-width="1.8"><circle cx="19" cy="20" r="3.5"/><circle cx="32" cy="16" r="3.5"/><circle cx="27" cy="30" r="3.5"/></g>
+      </svg>Food Wheel
+    </button>
+    <button data-game="coin" data-path="coin-flip/" style="--tint:#fff7cc">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="26" r="19" fill="#ffad38"/><circle cx="24" cy="22" r="19" fill="#ffda54"/>
+        <circle cx="24" cy="22" r="14" stroke="#e89924" stroke-width="2"/>
+        <path d="m24 12 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" stroke-width="1.9" fill="#fff7bb"/>
+      </svg>Coin Flip
+    </button>
+    <button data-game="dice" data-path="dice-roller/" style="--tint:#ffe9ed">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <g transform="rotate(12 24 24)"><rect x="7" y="8" width="34" height="35" rx="9" fill="#ff7069"/>
+          <rect x="7" y="5" width="34" height="33" rx="9" fill="#ffabb5"/>
+          <g fill="currentColor" stroke="none"><circle cx="16" cy="14" r="3"/><circle cx="32" cy="14" r="3"/><circle cx="24" cy="21.5" r="3"/><circle cx="16" cy="29" r="3"/><circle cx="32" cy="29" r="3"/></g>
+        </g>
+      </svg>Dice Roller
+    </button>
+    <button data-game="finger" data-path="finger-picker/" style="--tint:#ffefcf"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="17" r="14" fill="#82dbff" stroke-width="3"/><circle cx="21" cy="17" r="8" fill="#ffda52" stroke-width="2.5"/><path fill="white" stroke-width="3" stroke-linejoin="round" d="M20 43 9 31q-2-6 4-5l5 4V17a3 3 0 0 1 6 0v7q4-2 7 1 4-1 6 2 9 0 2 16Z"/></svg>Finger Picker</button>
+    <button data-game="bomb" data-path="time-bomb/" style="--tint:#e8eaff"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 15q0-6 6-6l5-2" stroke="#e69017" stroke-width="4"/><path fill="#ffdf50" stroke="#ff8b20" stroke-width="2" d="m38 2 2 4 5-2-2 5 3 4-6-1-4 4v-5l-5-3 6-1Z"/><path fill="#6286dc" d="m21 14 2-5 11 4-2 6Z"/><circle cx="21" cy="28" r="16" fill="#233b87"/><path d="m10 25q1-6 7-8" stroke="#99ceff"/><path d="M17 26v4m9-5v4" stroke="white" stroke-width="3"/></svg>Time Bomb</button>
+    <button data-game="teams" data-path="team-generator/" style="--tint:#dcfaef"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#80d0ff" d="M21 41a12.5 12.5 0 0 1 25 0Z"/><circle fill="#80d0ff" cx="33" cy="17" r="9"/><path fill="#89f1bf" d="M2 41a13 13 0 0 1 26 0Z"/><circle fill="#89f1bf" cx="15" cy="17" r="9"/></svg>Team Generator</button>
+  </div>
+
+</dialog>
+</body></html>
