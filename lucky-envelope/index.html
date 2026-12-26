@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e6f7ff">
+<title>Lucky Envelope Game – Who Pays the Bill?</title>
+<meta name="description" content="Play with 2 to 24 people on one phone. Pick an envelope to decide who pays for dinner, draw a winner or reveal a party challenge you wrote yourself.">
+<link rel="canonical" href="https://randompicker.fun/lucky-envelope/">
+<meta property="og:url" content="https://randompicker.fun/lucky-envelope/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lucky Envelope Game – Who Pays the Bill?">
+<meta property="og:description" content="Play with 2 to 24 people on one phone. Pick an envelope to decide who pays for dinner, draw a winner or reveal a party challenge you wrote yourself.">
+<meta property="og:image" content="https://randompicker.fun/lucky-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lucky Envelope Game on RandomPicker.fun">
+<meta property="og:site_name" content="RandomPicker.fun">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg">
+<link rel="preload" as="font" href="../fonts/nunito-latin.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../fonts/fonts.css?v=bee9d5486d">
+<link rel="stylesheet" href="../style.css?v=089e6d3676">
+<link rel="stylesheet" href="../team-generator/teams.css?v=77ad0916a8">
+<link rel="stylesheet" href="../party.css?v=d7f7b6b972">
+<script defer src="../common.js?v=dead486e42"></script>
+<script defer src="../controls.js?v=dee004ee62"></script>
+<script defer src="lucky.js?v=39dcfb5b61"></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://randompicker.fun/lucky-envelope/#page","url":"https://randompicker.fun/lucky-envelope/","name":"Lucky Envelope Game – Who Pays the Bill?","description":"Play with 2 to 24 people on one phone. Pick an envelope to decide who pays for dinner, draw a winner or reveal a party challenge you wrote yourself.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://randompicker.fun/#site","name":"RandomPicker.fun","url":"https://randompicker.fun/"}}</script>
+</head>
+<body data-wheel="lucky">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+ <symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 9l6 6m0-6-6 6"/></symbol>
+ <symbol id="settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.4"/><path d="M10 2h4l.7 2.6 1.8.9 2.5-.8 2.3 3.6-1.9 2V13.7l1.9 2-2.3 3.6-2.5-.8-1.8.9L14 22h-4l-.7-2.6-1.8-.9-2.5.8-2.3-3.6 1.9-2v-3.4l-1.9-2L5 4.7l2.5.8 1.8-.9Z"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+ <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/></symbol>
+ <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+ <symbol id="mix" viewBox="0 0 24 24"><path d="M2 6h3c6 0 7 12 13 12h4m-4-4 4 4-4 4M2 18h3c2 0 3.3-1.4 4.5-3m5-6C16 6.5 17 6 19 6h3m-4-4 4 4-4 4"/></symbol>
+ <symbol id="bin" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15m-9 4v7m4-7v7"/></symbol>
+ <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h.4M3 12h.4M3 18h.4"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="8.5"/><path d="M12 5V2m-3 0h6m3.5 5 1.7-1.8M12 9v5l3 1.5"/></symbol>
+ <symbol id="award" viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 6H2q0 7 6 6m10-6h4q0 7-6 6m-4 3v5m-4 1h8"/></symbol>
+</svg>
+<div id="play"><header>
+ <a href="../" class="brand" aria-label="RandomPicker.fun home"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-9 24 24)"><rect x="4" y="9" width="40" height="31" rx="6" fill="#ff605d"/><path d="M5 37 21 23h6l16 14" fill="#ff8175"/><path d="M4 14q0-5 6-5h28q6 0 6 5L27 27q-3 2-6 0Z" fill="#ff9586"/><circle cx="24" cy="25" r="7" fill="#ffdb39"/><path d="M24 23v4" stroke="#ea861e"/></g></svg> Lucky<span>.</span></a>
+ <nav aria-label="Options">
+ <button class="icon" id="sound" aria-label="Sound" aria-pressed="true"><svg><use href="#speaker"/></svg></button>
+ <button class="icon" id="fullscreen" aria-label="Full screen"><svg><use href="#expand"/></svg></button>
+ <button id="open-games" class="icon" aria-label="Games" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button></nav>
+</header>
+<main id="arena">
+<div id="scrollTeams"><section id="deck">
+<div role="status"><h2 id="headline"></h2><p id="remaining"></p></div>
+<div id="board"></div>
+</section></div>
+<div id="dock"><button id="entries"><svg><use href="#list"/></svg>Messages <b id="total"></b></button><button id="quantity" aria-haspopup="dialog">Presets <svg><use href="#chevron"/></svg></button>
+<div id="draw"><button id="shuffle" class="primary"><svg><use href="#mix"/></svg><span></span></button>
+</div></div>
+</main></div>
+<dialog class="edit" id="roster" aria-labelledby="rosterTitle">
+ <div><h2 id="rosterTitle">Messages</h2><button class="dismiss" aria-label="Cancel"><svg><use href="#x"/></svg></button></div>
+ <label for="players">One message per envelope</label>
+ <textarea id="players" aria-describedby="entryHint" spellcheck="false" autocomplete="off"></textarea>
+ <div><button id="import">From Name Wheel</button><button id="sampleList">Sample</button><button id="clearList">Clear</button></div>
+ <p role="status" id="entryHint"></p>
+ <button id="saveList" class="primary">Done</button>
+</dialog><dialog class="edit" id="preset" aria-labelledby="presetTitle"><div><h2 id="presetTitle">Presets</h2><button class="dismiss" aria-label="Cancel"><svg><use href="#x"/></svg></button></div><label for="size">Players</label><select id="size"></select><label for="kind">Game</label><select id="kind"><option>Who pays?</option><option>One winner</option><option>Turn numbers</option></select><p>Replaces the messages and deals a new round.</p><button id="deal" class="primary">Deal Envelopes</button></dialog><dialog id="reveal" aria-labelledby="message"><p id="envelopeNumber"></p><h2 id="message"></h2><button id="continueGame" class="primary">Continue</button></dialog><dialog id="games" aria-labelledby="games-title">
+  <div class="games-heading">
+    <h2 id="games-title">Games</h2>
+    <button id="games-close" class="close" aria-label="Close games" autofocus>
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg>
+    </button>
+  </div>
+  <div class="game-list">
+    <a data-game="names" data-path="" style="--tint:#e3f5ff" href="../">
+      <img alt="" src="../spin.svg">Name Wheel
+    </a>
+    <a data-game="numbers" data-path="number-wheel/" style="--tint:#f0eaff" href="../number-wheel/">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <g transform="rotate(-10 24 24)"><rect x="6" y="6" width="36" height="36" rx="10" fill="#c6acff"/>
+          <path stroke-width="4" d="M21 15l-3 18m12-18-3 18m-12-12h18m-18 6h18"/></g>
+      </svg>Number Wheel
+    </a>
+    <a data-game="food" data-path="food-wheel/" style="--tint:#fff0dd" href="../food-wheel/">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M6 13Q21-2 41 11L28 42Q27 45 25 42Z" fill="#ffdb79"/>
+        <path d="M5 11Q21-3 42 9Q46 11 43 15Q41 17 38 15Q23 6 10 17Q7 19 5 16T5 11Z" fill="#ff994b"/>
+        <g fill="#ff7069" stroke-width="1.8"><circle cx="19" cy="20" r="3.5"/><circle cx="32" cy="16" r="3.5"/><circle cx="27" cy="30" r="3.5"/></g>
+      </svg>Food Wheel
+    </a>
+    <a data-game="coin" data-path="coin-flip/" style="--tint:#fff7cc" href="../coin-flip/">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="26" r="19" fill="#ffad38"/><circle cx="24" cy="22" r="19" fill="#ffda54"/>
+        <circle cx="24" cy="22" r="14" stroke="#e89924" stroke-width="2"/>
+        <path d="m24 12 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" stroke-width="1.9" fill="#fff7bb"/>
+      </svg>Coin Flip
+    </a>
+    <a data-game="dice" data-path="dice-roller/" style="--tint:#ffe9ed" href="../dice-roller/">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <g transform="rotate(12 24 24)"><rect x="7" y="8" width="34" height="35" rx="9" fill="#ff7069"/>
+          <rect x="7" y="5" width="34" height="33" rx="9" fill="#ffabb5"/>
+          <g fill="currentColor" stroke="none"><circle cx="16" cy="14" r="3"/><circle cx="32" cy="14" r="3"/><circle cx="24" cy="21.5" r="3"/><circle cx="16" cy="29" r="3"/><circle cx="32" cy="29" r="3"/></g>
+        </g>
+      </svg>Dice Roller
+    </a>
+    <a data-game="finger" data-path="finger-picker/" style="--tint:#ffefcf" href="../finger-picker/"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="17" r="14" fill="#82dbff" stroke-width="3"/><circle cx="21" cy="17" r="8" fill="#ffda52" stroke-width="2.5"/><path fill="white" stroke-width="3" stroke-linejoin="round" d="M20 43 9 31q-2-6 4-5l5 4V17a3 3 0 0 1 6 0v7q4-2 7 1 4-1 6 2 9 0 2 16Z"/></svg>Finger Picker</a>
+    <a data-game="bomb" data-path="time-bomb/" style="--tint:#e8eaff" href="../time-bomb/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 15q0-6 6-6l5-2" stroke="#e69017" stroke-width="4"/><path fill="#ffdf50" stroke="#ff8b20" stroke-width="2" d="m38 2 2 4 5-2-2 5 3 4-6-1-4 4v-5l-5-3 6-1Z"/><path fill="#6286dc" d="m21 14 2-5 11 4-2 6Z"/><circle cx="21" cy="28" r="16" fill="#233b87"/><path d="m10 25q1-6 7-8" stroke="#99ceff"/><path d="M17 26v4m9-5v4" stroke="white" stroke-width="3"/></svg>Time Bomb</a>
+    <a data-game="teams" data-path="team-generator/" style="--tint:#dcfaef" href="../team-generator/"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#80d0ff" d="M21 41a12.5 12.5 0 0 1 25 0Z"/><circle fill="#80d0ff" cx="33" cy="17" r="9"/><path fill="#89f1bf" d="M2 41a13 13 0 0 1 26 0Z"/><circle fill="#89f1bf" cx="15" cy="17" r="9"/></svg>Team Generator</a><a data-game="pairs" data-path="random-pair-generator/" style="--tint:#fff2d6" href="../random-pair-generator/"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#081a44" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"><path fill="#ffcd37" d="m5 24 6-13 10 3 5-1 9 2 7 10-11 12q-2 2-5 0L12 31Z"/><path fill="#ffdf58" d="M37 13 27 11q-3-1-6 2l-6 6q-2 3 1 5 2 2 5-1l5-4 12 10 6-6Z"/><path d="m25 20 11 9q2 2-1 5l-8-6m5 4q1 3-3 4l-6-5"/><path fill="#ffdd68" d="M13 29q2-3 5 0 3-1 5 3 4 1 1 5-3 4-6 0-4 0-4-3-4-1-1-5Z"/><path d="m18 29-4 5m9-2-5 5"/><path fill="#51abff" d="m2 23 7-14 7 4-7 14Zm30-10 7-4 7 14-7 4Z"/></g></svg>Pairs</a><a data-game="order" data-path="random-order/" style="--tint:#e8eaff" href="../random-order/"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="21" width="15" height="20" rx="3" fill="#83d2ff"/><rect x="30" y="27" width="15" height="14" rx="3" fill="#ff9888"/><rect x="16" y="13" width="16" height="28" rx="3" fill="#ffdb47"/><path d="m22 24 3-2v10m-4 0h7M24 3v4M11 8l3 3m23-3-3 3"/></svg>Random Order</a><a data-game="lucky" data-path="lucky-envelope/" style="--tint:#ffe4df" href="../lucky-envelope/"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-9 24 24)"><rect x="4" y="9" width="40" height="31" rx="6" fill="#ff605d"/><path d="M5 37 21 23h6l16 14" fill="#ff8175"/><path d="M4 14q0-5 6-5h28q6 0 6 5L27 27q-3 2-6 0Z" fill="#ff9586"/><circle cx="24" cy="25" r="7" fill="#ffdb39"/><path d="M24 23v4" stroke="#ea861e"/></g></svg>Lucky Envelope</a><a data-game="seats" data-path="random-seating-chart/" style="--tint:#def9f4" href="../random-seating-chart/"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="4" width="28" height="21" rx="7" fill="#86d3ff"/><path d="M9 29v13h5V29m20 0v13h5V29" fill="#91a9dd"/><rect x="3" y="17" width="42" height="14" rx="4" fill="#ffdb66"/><path d="M4 25h40" stroke="#de8a40" stroke-width="2"/></svg>Seating Chart</a>
+  </div>
+
+</dialog>
+
+<article id="guide" aria-labelledby="guide-title">
+<h1 id="guide-title">Lucky Envelope Game <span>One phone, one envelope each</span></h1><p class="lead">Pass the phone around the table. Each player picks a sealed red envelope, reads the message and taps <b>Continue</b>. Opened envelopes stay face up. Tap one again to reread the same message.</p>
+  <h2>How do we decide who pays the bill?</h2><p>Agree on a treat, like coffee or dessert. Open <b>Presets</b>, set the number of players, choose <b>Who pays?</b> and tap <b>Deal Envelopes</b>. One person gets “You pay!” and everyone else gets “Safe!” The game doesn’t collect payments.</p>
+  <h2>Can we draw a winner or pick turn numbers?</h2><p>Choose <b>One winner</b> to hide a single winning message. Choose <b>Turn numbers</b> so each person draws a different number. If you want to see everyone’s name in order at once, use the <a href="../random-order/">random order generator</a>.</p>
+  <h2>How do I make custom envelopes?</h2><p>Open <b>Messages</b> and write one line per envelope. For four friends, try “Pick a song”, “Choose dessert” and two lines of “Take a break”. Tap <b>Done</b> to deal your new messages. <b>Shuffle Again</b> reseals the envelopes and mixes the same messages for another round.</p>
+<section class="related" aria-labelledby="more-wheels"><h2 id="more-wheels">More ways to pick</h2>
+<div class="wheel-links">   <a href="../food-wheel/" class="food"><strong>Food wheel</strong><span>Spin for dinner ideas or pick a restaurant.</span></a>
+   <a href="../time-bomb/" class="bomb-link"><strong>Time Bomb game</strong><span>Play hot potato with a hidden timer.</span></a>
+   <a href="../random-order/" class="order-link"><strong>Random Order Generator</strong><span>Shuffle a list of names and track whose turn it is.</span></a>
+   <a href="../" class="names"><strong>Random name picker</strong><span>Draw names without repeats.</span></a>
+   <a href="../number-wheel/" class="numbers"><strong>Random number wheel</strong><span>Spin 1–10, 1–100 or your own range.</span></a>
+   <a href="../coin-flip/" class="coin-link"><strong>Flip a coin</strong><span>Heads, tails or two choices of your own.</span></a>
+   <a href="../dice-roller/" class="dice-link"><strong>Dice roller</strong><span>Roll a die from 1 to 6 or add up several dice.</span></a>
+   <a href="../finger-picker/" class="finger-link"><strong>Finger picker</strong><span>Hold one finger each to choose who goes first.</span></a>
+   <a href="../team-generator/" class="team-link"><strong>Random team generator</strong><span>Pin captains and split players into even groups.</span></a>
+   <a href="../random-pair-generator/" class="pairs-link"><strong>Random pair generator</strong><span>Match names in pairs for class or doubles.</span></a>
+   <a href="../random-seating-chart/" class="seats-link"><strong>Random Seating Chart Generator</strong><span>Pin students to desks and shuffle the rest of the class.</span></a></div></section>
+<footer><a href="#play">Back to Lucky Envelope Game ↑</a><span class="site-name">RandomPicker.fun</span></footer></article>
+</body></html>
