@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e6f7ff">
+<title>Daily Fortune Cards – Pick a Card for Your Lucky Number</title>
+<meta name="description" content="Pick one of five fortune cards for a playful daily message, star ratings, a lucky number and a color. Share your card or shuffle and draw again for fun.">
+<link rel="canonical" href="https://randompicker.fun/fortune-cards/">
+<meta property="og:url" content="https://randompicker.fun/fortune-cards/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Daily Fortune Cards – Pick a Card for Your Lucky Number">
+<meta property="og:description" content="Pick one of five fortune cards for a playful daily message, star ratings, a lucky number and a color. Share your card or shuffle and draw again for fun.">
+<meta property="og:image" content="https://randompicker.fun/fortune-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Smiling crystal ball above five purple fortune cards">
+<meta property="og:site_name" content="Random Picker">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="preload" as="font" href="../fonts/nunito-latin.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../fonts/fonts.css?v=bee9d5486d">
+<link rel="stylesheet" href="../style.css?v=6e68b9dd1e">
+<link rel="stylesheet" href="fortune.css?v=1cee44181b">
+<script defer src="../common.js?v=2b3d15207e"></script>
+<script defer src="../controls.js?v=dee004ee62"></script>
+<script defer src="fortune.js?v=26e77b2e60"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://randompicker.fun/fortune-cards/#page","url":"https://randompicker.fun/fortune-cards/","name":"Daily Fortune Cards – Pick a Card for Your Lucky Number","description":"Pick one of five fortune cards for a playful daily message, star ratings, a lucky number and a color. Share your card or shuffle and draw again for fun.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://randompicker.fun/#site","name":"Random Picker","url":"https://randompicker.fun/"}}</script>
+</head>
+<body data-wheel="fortune">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+ <symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 9l6 6m0-6-6 6"/></symbol>
+ <symbol id="settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.4"/><path d="M10 2h4l.7 2.6 1.8.9 2.5-.8 2.3 3.6-1.9 2V13.7l1.9 2-2.3 3.6-2.5-.8-1.8.9L14 22h-4l-.7-2.6-1.8-.9-2.5.8-2.3-3.6 1.9-2v-3.4l-1.9-2L5 4.7l2.5.8 1.8-.9Z"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+ <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/></symbol>
+ <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+ <symbol id="mix" viewBox="0 0 24 24"><path d="M2 6h3c6 0 7 12 13 12h4m-4-4 4 4-4 4M2 18h3c2 0 3.3-1.4 4.5-3m5-6C16 6.5 17 6 19 6h3m-4-4 4 4-4 4"/></symbol>
+ <symbol id="bin" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15m-9 4v7m4-7v7"/></symbol>
+ <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h.4M3 12h.4M3 18h.4"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="8.5"/><path d="M12 5V2m-3 0h6m3.5 5 1.7-1.8M12 9v5l3 1.5"/></symbol>
+ <symbol id="award" viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 6H2q0 7 6 6m10-6h4q0 7-6 6m-4 3v5m-4 1h8"/></symbol>
+</svg>
+<div id="play">
+<header>
+ <a href="../" class="brand" aria-label="Random Picker home"><svg viewBox="0 0 48 48" aria-hidden="true">
+ <g stroke-width="3"><rect x="4" y="6" width="27" height="35" rx="5" fill="#ffcd66" transform="rotate(-12 17 23)"/>
+ <g transform="rotate(10 28 24)"><rect x="14" y="5" width="28" height="38" rx="5" fill="#ae91ff"/>
+ <path d="M28 13q1 10 9 11-8 1-9 11-1-10-9-11 8-1 9-11Z" fill="#fff096" stroke-width="2.4"/></g></g>
+</svg> Fortune<span>.</span></a>
+ <nav aria-label="Options">
+ <button class="icon" id="sound" aria-label="Sound" aria-pressed="true"><svg><use href="#speaker"/></svg></button>
+ <button class="icon" id="fullscreen" aria-label="Full screen"><svg><use href="#expand"/></svg></button>
+ <button id="open-games" class="icon" aria-label="Games" title="Games" aria-controls="games" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button></nav>
+</header>
+<main id="fortune-game" aria-label="Fortune Cards">
+ <div id="board">
+  <div id="draw">
+   <div id="invitation">
+    <h2>Pick a card</h2>
+    <p>What’s in store for you today?</p>
+   </div>
+   <div id="orb"><svg viewBox="0 0 360 210" aria-hidden="true">
+ <defs>
+  <linearGradient id="glass" x2=".23" y2="1">
+   <stop stop-color="#92f3ff"/><stop offset=".45" stop-color="#85beff"/><stop offset=".8" stop-color="#bc8bff"/><stop offset="1" stop-color="#8155ee"/>
+  </linearGradient>
+  <linearGradient id="indigo" x2=".2" y2="1"><stop stop-color="#b6a1ff"/><stop offset=".45" stop-color="#8462ed"/><stop offset="1" stop-color="#5534bc"/></linearGradient>
+  <path id="spark" d="M0-15Q2-2 12 0 2 2 0 15-2 2-12 0-2-2 0-15Z" fill="#ffde52" stroke-width="3.5"/>
+  <g id="smile" stroke="none">
+   <ellipse cx="-28" cy="8" rx="8" ry="5.4" fill="#ff88a8"/>
+   <ellipse cx="28" cy="8" rx="8" ry="5.4" fill="#ff88a8"/>
+   <g fill="#081a44"><ellipse cx="-20" rx="4.7" ry="7"/><ellipse cx="20" rx="4.7" ry="7"/></g>
+   <path d="M-6 5Q0 14 6 5" stroke="#081a44" stroke-width="4"/>
+   <g fill="white"><circle cx="-21" cy="-2.5" r="1.6"/><circle cx="19" cy="-2.5" r="1.6"/></g>
+  </g>
+  <symbol id="back" viewBox="0 0 120 188">
+   <rect x="2.5" y="2.5" width="115" height="183" rx="15" fill="url(#indigo)" stroke-width="5"/>
+   <g stroke="#f7ecff" stroke-width="2.5">
+    <rect x="11" y="11" width="98" height="166" rx="9"/>
+    <path d="M16 43Q42 40 46 16M74 16Q78 40 104 43M16 145Q42 148 46 172M74 172Q78 148 104 145M60 28v21m-5-8 5 8 5-8M60 160v-21m-5 8 5-8 5 8"/>
+   </g>
+   <g fill="#ffe474" stroke="none"><circle cx="25" cy="25" r="4"/><circle cx="95" cy="25" r="4"/><circle cx="25" cy="163" r="4"/><circle cx="95" cy="163" r="4"/></g>
+   <circle cx="60" cy="94" r="37" fill="#5334b6" stroke="#d5c6ff" stroke-width="2"/>
+   <path d="M57 65A29 29 0 1 0 89 99 24 24 0 0 1 57 65Z" fill="#ffdf63" stroke-width="3.5"/>
+   <use href="#spark" transform="translate(73 80) scale(.8)"/>
+   <g stroke="#fff"><path d="M27 57v9m-4-4h8m62 61v9m-4-4h8"/></g>
+  </symbol>
+  <symbol id="stars" viewBox="0 0 24 24"><path d="m12 2 3 6.4 7.2 1-5.2 5 1.3 7-6.3-3.3-6.3 3.3 1.3-7-5.2-5 7.2-1z" stroke-width="1.7"/></symbol>
+  <symbol id="sun" viewBox="0 0 200 150">
+   <g transform="translate(100 75)" stroke-width="5">
+    <path d="M0-69V69M-69 0H69M-49-49 49 49M49-49-49 49M-25-64 25 64M25-64-25 64M-64-25 64 25M-64 25 64-25" stroke="#f69e1e" stroke-width="9"/>
+    <circle r="53" fill="#ffda4a"/><path d="M-38-17q5-13 20-20" stroke="#fff7b2" stroke-width="8"/><use href="#smile"/>
+   </g>
+  </symbol>
+  <symbol id="star" viewBox="0 0 200 150">
+   <path d="M90 15Q100-3 110 15L128 48 164 54Q182 57 168 72L142 98 147 131Q150 149 134 141L100 125 66 141Q50 149 53 131L58 98 32 72Q18 57 36 54L72 48Z" stroke-width="5" fill="#ffdb4a"/>
+   <path d="m84 54 14-27" stroke="#fff7b2" stroke-width="8"/><use href="#smile" x="100" y="82"/>
+  </symbol>
+  <symbol id="heart" viewBox="0 0 200 150">
+   <path d="M100 139C-43 57 56-31 100 37 144-31 243 57 100 139Z" fill="#ff97af" stroke-width="5"/>
+   <path d="M45 54Q47 36 63 33" stroke="#ffdfeb" stroke-width="8"/><use href="#smile" x="100" y="73"/>
+  </symbol>
+  <symbol id="leaf" viewBox="0 0 200 150">
+   <path d="M96 80q8 42 35 60" stroke-width="10"/>
+   <path d="M100 28C131-16 190 21 148 68 189 108 136 159 100 111 56 158 13 102 52 68 11 28 66-19 100 28Z" fill="#72ebad" stroke-width="5"/>
+   <path d="M52 41Q54 27 66 26" stroke="#dafff0" stroke-width="8"/><use href="#smile" x="100" y="68"/>
+  </symbol>
+  <symbol id="moon" viewBox="0 0 200 150">
+   <path d="M98 10A65 65 0 1 0 165 81Q91 89 98 10Z" fill="#ffe585" stroke-width="5"/>
+   <use href="#smile" transform="translate(85 92) scale(.85)"/><use href="#spark" transform="translate(132 42) scale(1.5)"/>
+  </symbol>
+  <symbol id="cloud" viewBox="0 0 200 150">
+   <path d="M51 123C9 123 1 67 47 60 55 6 127-4 143 54 194 47 203 123 155 123Z" fill="#c1ecff" stroke-width="5"/>
+   <path d="M63 55Q69 37 86 34" stroke="white" stroke-width="8"/><use href="#smile" x="100" y="78"/>
+  </symbol>
+ </defs>
+ <g id="twinkles">
+  <use href="#spark" transform="translate(66 81) scale(1.25)"/>
+  <use href="#spark" transform="translate(279 54)"/>
+  <use href="#spark" transform="translate(298 131) scale(1.22)"/>
+  <use href="#spark" transform="translate(87 147) scale(.76)"/>
+  <path d="M29 118h12m-6-6v12M104 32h13m-6-6v12m208 40h12m-6-6v12" stroke-width="4" stroke="#729de4"/>
+  <g fill="#a88afc" stroke="none"><circle cx="68" cy="120" r="4"/><circle cx="269" cy="110" r="4"/><circle cx="284" cy="161" r="3"/><circle cx="90" cy="58" r="3"/></g>
+ </g>
+ <ellipse cx="180" cy="193" rx="78" ry="9" fill="#bfdff9" stroke="none"/>
+ <g stroke-width="5">
+  <circle cx="180" cy="91" r="80" fill="url(#glass)"/>
+  <path d="M111 97Q127 124 150 117Q186 83 202 120Q229 96 251 100Q240 152 180 165Q122 154 111 97" fill="#ffc6fa" opacity=".48" stroke="none"/>
+  <path d="M113 94A67 67 0 0 1 155 29M171 25l6-1" stroke="white" stroke-width="9"/>
+  <path d="M243 66Q246 73 246 81" stroke="#c5f8ff" stroke-width="6"/>
+  <use href="#spark" transform="translate(202 54) scale(.78)" stroke="white"/>
+  <use href="#smile" transform="translate(180 96) scale(1.45)"/>
+  <path d="M123 154Q180 140 237 154L246 177Q249 185 238 187Q180 197 122 187Q111 185 114 177Z" fill="#ffb039"/>
+  <path d="M123 150Q180 161 237 150C249 148 252 163 240 166Q180 178 120 166C108 163 111 148 123 150Z" fill="#ffe57a"/>
+  <path d="M180 149l17 17-17 18-17-18Z" fill="#ff8da9" stroke-width="4"/>
+ </g>
+</svg>
+</div>
+   <div id="fan" role="group" aria-label="Choose a card"></div>
+  </div>
+  <section id="reading" hidden tabindex="-1" aria-labelledby="fortune-title" aria-describedby="message">
+   <div id="stamp"></div>
+   <svg id="charm" viewBox="0 0 200 150" aria-hidden="true"><use/></svg>
+   <h2 id="fortune-title"></h2>
+   <p id="message"></p>
+   <div id="ratings"></div>
+   <div id="luck"><div>Lucky number<b id="number"></b></div><div>Lucky color<b><i></i><span id="color"></span></b></div></div>
+  </section>
+ </div>
+ <div id="fortune-controls">
+  <button id="today" hidden>View today’s card</button>
+  <div id="buttons">
+   <button id="shuffle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 7 12 13 12h3m-4-4 4 4-4 4M3 18h2q2 0 4-3m5-6q2-3 4-3h3m-4-4 4 4-4 4"/></svg>Shuffle</button>
+   <button id="again" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.5 8.5 0 1 1 2 8M4 4v6h6"/></svg>Draw again</button>
+   <button id="send" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V2m-5 5 5-5 5 5M5 10H3v10q0 2 2 2h14q2 0 2-2V10h-2"/></svg>Share</button>
+  </div>
+  <div id="notice" role="status"></div>
+ </div>
+</main>
+</div>
+<dialog id="games" aria-labelledby="games-title">
+  <div class="games-heading">
+    <h2 id="games-title">Games</h2>
+    <button id="games-close" class="close" aria-label="Close games" autofocus>
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg>
+    </button>
+  </div>
+  <div class="game-list">
+    <a data-game="names" data-path="" style="--tint:#e3f5ff" href="../">
+      <img alt="" src="../spin.svg">Name Wheel
+    </a>
+    <a data-game="numbers" data-path="number-wheel/" style="--tint:#f0eaff" href="../number-wheel/">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <g transform="rotate(-10 24 24)"><rect x="6" y="6" width="36" height="36" rx="10" fill="#c6acff"/>
+          <path stroke-width="4" d="M21 15l-3 18m12-18-3 18m-12-12h18m-18 6h18"/></g>
+      </svg>Number Wheel
+    </a>
+    <a data-game="food" data-path="food-wheel/" style="--tint:#fff0dd" href="../food-wheel/">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M6 13Q21-2 41 11L28 42Q27 45 25 42Z" fill="#ffdb79"/>
+        <path d="M5 11Q21-3 42 9Q46 11 43 15Q41 17 38 15Q23 6 10 17Q7 19 5 16T5 11Z" fill="#ff994b"/>
+        <g fill="#ff7069" stroke-width="1.8"><circle cx="19" cy="20" r="3.5"/><circle cx="32" cy="16" r="3.5"/><circle cx="27" cy="30" r="3.5"/></g>
+      </svg>Food Wheel
+    </a>
+    <a data-game="coin" data-path="coin-flip/" style="--tint:#fff7cc" href="../coin-flip/">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="26" r="19" fill="#ffad38"/><circle cx="24" cy="22" r="19" fill="#ffda54"/>
+        <circle cx="24" cy="22" r="14" stroke="#e89924" stroke-width="2"/>
+        <path d="m24 12 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" stroke-width="1.9" fill="#fff7bb"/>
+      </svg>Coin Flip
+    </a>
+    <a data-game="dice" data-path="dice-roller/" style="--tint:#ffe9ed" href="../dice-roller/">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <g transform="rotate(12 24 24)"><rect x="7" y="8" width="34" height="35" rx="9" fill="#ff7069"/>
+          <rect x="7" y="5" width="34" height="33" rx="9" fill="#ffabb5"/>
+          <g fill="currentColor" stroke="none"><circle cx="16" cy="14" r="3"/><circle cx="32" cy="14" r="3"/><circle cx="24" cy="21.5" r="3"/><circle cx="16" cy="29" r="3"/><circle cx="32" cy="29" r="3"/></g>
+        </g>
+      </svg>Dice Roller
+    </a>
+    <a data-game="finger" data-path="finger-picker/" style="--tint:#ffefcf" href="../finger-picker/"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="17" r="14" fill="#82dbff" stroke-width="3"/><circle cx="21" cy="17" r="8" fill="#ffda52" stroke-width="2.5"/><path fill="white" stroke-width="3" stroke-linejoin="round" d="M20 43 9 31q-2-6 4-5l5 4V17a3 3 0 0 1 6 0v7q4-2 7 1 4-1 6 2 9 0 2 16Z"/></svg>Finger Picker</a>
+    <a data-game="bomb" data-path="time-bomb/" style="--tint:#e8eaff" href="../time-bomb/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 15q0-6 6-6l5-2" stroke="#e69017" stroke-width="4"/><path fill="#ffdf50" stroke="#ff8b20" stroke-width="2" d="m38 2 2 4 5-2-2 5 3 4-6-1-4 4v-5l-5-3 6-1Z"/><path fill="#6286dc" d="m21 14 2-5 11 4-2 6Z"/><circle cx="21" cy="28" r="16" fill="#233b87"/><path d="m10 25q1-6 7-8" stroke="#99ceff"/><path d="M17 26v4m9-5v4" stroke="white" stroke-width="3"/></svg>Time Bomb</a>
+    <a data-game="balloon" data-path="balloon-pop/" style="--tint:#ffe5eb" href="../balloon-pop/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 33c3 5-7 8-2 13"/><path fill="#ff6372" d="M24 2C4 2 4 27 22 32l-1 3h6l-1-3C44 27 44 2 24 2Z"/><path d="M14 15q1-6 7-8" stroke="white" stroke-width="3"/></svg>Balloon Pop</a><a data-game="teams" data-path="team-generator/" style="--tint:#dcfaef" href="../team-generator/"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#80d0ff" d="M21 41a12.5 12.5 0 0 1 25 0Z"/><circle fill="#80d0ff" cx="33" cy="17" r="9"/><path fill="#89f1bf" d="M2 41a13 13 0 0 1 26 0Z"/><circle fill="#89f1bf" cx="15" cy="17" r="9"/></svg>Team Generator</a><a data-game="pairs" data-path="random-pair-generator/" style="--tint:#fff2d6" href="../random-pair-generator/"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#081a44" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"><path fill="#ffcd37" d="m5 24 6-13 10 3 5-1 9 2 7 10-11 12q-2 2-5 0L12 31Z"/><path fill="#ffdf58" d="M37 13 27 11q-3-1-6 2l-6 6q-2 3 1 5 2 2 5-1l5-4 12 10 6-6Z"/><path d="m25 20 11 9q2 2-1 5l-8-6m5 4q1 3-3 4l-6-5"/><path fill="#ffdd68" d="M13 29q2-3 5 0 3-1 5 3 4 1 1 5-3 4-6 0-4 0-4-3-4-1-1-5Z"/><path d="m18 29-4 5m9-2-5 5"/><path fill="#51abff" d="m2 23 7-14 7 4-7 14Zm30-10 7-4 7 14-7 4Z"/></g></svg>Pairs</a><a data-game="order" data-path="random-order/" style="--tint:#e8eaff" href="../random-order/"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="21" width="15" height="20" rx="3" fill="#83d2ff"/><rect x="30" y="27" width="15" height="14" rx="3" fill="#ff9888"/><rect x="16" y="13" width="16" height="28" rx="3" fill="#ffdb47"/><path d="m22 24 3-2v10m-4 0h7M24 3v4M11 8l3 3m23-3-3 3"/></svg>Random Order</a><a data-game="lucky" data-path="lucky-envelope/" style="--tint:#ffe4df" href="../lucky-envelope/"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-9 24 24)"><rect x="4" y="9" width="40" height="31" rx="6" fill="#ff605d"/><path d="M5 37 21 23h6l16 14" fill="#ff8175"/><path d="M4 14q0-5 6-5h28q6 0 6 5L27 27q-3 2-6 0Z" fill="#ff9586"/><circle cx="24" cy="25" r="7" fill="#ffdb39"/><path d="M24 23v4" stroke="#ea861e"/></g></svg>Lucky Envelope</a><a data-game="seats" data-path="random-seating-chart/" style="--tint:#def9f4" href="../random-seating-chart/"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="4" width="28" height="21" rx="7" fill="#86d3ff"/><path d="M9 29v13h5V29m20 0v13h5V29" fill="#91a9dd"/><rect x="3" y="17" width="42" height="14" rx="4" fill="#ffdb66"/><path d="M4 25h40" stroke="#de8a40" stroke-width="2"/></svg>Seating Chart</a><a data-game="bingo" data-path="bingo-caller/" style="--tint:#d7f6ff" href="../bingo-caller/"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#208bff"/><circle cx="24" cy="21" r="18.85" fill="#47d5ff" stroke="none"/><circle cx="24" cy="24" r="14" fill="#fff" stroke="none"/><path d="M18 18h12l-7 13" stroke-width="4"/><path d="M10 15q3-5 10-7" stroke="#fff" stroke-width="2.8"/></svg>Bingo Caller</a><a data-game="straws" data-path="draw-straws/" style="--tint:#fff0cc" href="../draw-straws/"><svg viewBox="0 0 48 48" aria-hidden="true" stroke-width="3.3">
+ <rect x="19" y="4" width="10" height="39" rx="5" fill="#ffdc66"/>
+ <rect x="19" y="9" width="10" height="34" rx="5" transform="rotate(-31 24 38)" fill="#ffb741"/>
+ <rect x="19" y="9" width="10" height="34" rx="5" transform="rotate(31 24 38)" fill="#ffca46"/>
+</svg>Draw Straws</a><a data-game="bottle" data-path="spin-the-bottle/" style="--tint:#d4faee" href="../spin-the-bottle/"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(32 24 24)" stroke-width="2.8"><path fill="#67e6bf" d="M20 5h8v10q0 3 4 6 3 2 3 7v12q0 5-5 5H18q-5 0-5-5V28q0-5 3-7 4-3 4-6Z"/><path fill="#fff7dc" d="M13 26h22v12H13Z"/><rect x="17.5" y="2" width="13" height="6" rx="2" fill="#ff7167"/><circle cx="24" cy="32" r="3.5" fill="#ffb73e" stroke="none"/></g></svg>Spin the Bottle</a><a data-game="fortune" data-path="fortune-cards/" style="--tint:#ebe3ff" href="../fortune-cards/"><svg viewBox="0 0 48 48" aria-hidden="true">
+ <g stroke-width="3"><rect x="4" y="6" width="27" height="35" rx="5" fill="#ffcd66" transform="rotate(-12 17 23)"/>
+ <g transform="rotate(10 28 24)"><rect x="14" y="5" width="28" height="38" rx="5" fill="#ae91ff"/>
+ <path d="M28 13q1 10 9 11-8 1-9 11-1-10-9-11 8-1 9-11Z" fill="#fff096" stroke-width="2.4"/></g></g>
+</svg>Fortune Cards</a>
+  </div>
+
+</dialog>
+
+<article id="guide" aria-labelledby="guide-title">
+ <h1 id="guide-title">Daily Fortune Cards <span>Pick a card for today</span></h1>
+ <p class="lead">Tap any of the five cards to flip it over. You’ll find a short message, a lucky number from 1 to 99, a color and star ratings for love, money and luck. These playful fortunes are just for fun.</p>
+ <h2>How do I get my daily fortune?</h2>
+ <p>Your first pick of the day is your daily card. Come back in the same browser to see it again. A new day starts at midnight on your device. If you clear your browser storage or use another device, your saved card won’t be there.</p>
+ <h2>Can I draw another card?</h2>
+ <p>Yes. Tap <b>Draw again</b> for a fresh set, or pass the phone to a friend. <b>Shuffle</b> mixes the five face-down cards. Tap <b>View today’s card</b> to go back to your first pick.</p>
+ <h2>Try a lucky color challenge</h2>
+ <p>Each person draws a card and races to find an object in their color. If two people finish together, the higher lucky number wins. Use <b>Share</b> to send a friend your message and scores.</p>
+ <section class="related" aria-labelledby="more-wheels"><h2 id="more-wheels">More ways to pick</h2>
+ <div class="wheel-links">   <a href="../lucky-envelope/" class="lucky-link"><strong>Lucky Envelope Game</strong><span>Pass the phone to pick a winner or decide who pays.</span></a>
+   <a href="../number-wheel/" class="numbers"><strong>Random number wheel</strong><span>Spin 1–10, 1–100 or your own range.</span></a>
+   <a href="../coin-flip/" class="coin-link"><strong>Flip a coin</strong><span>Heads, tails or two choices of your own.</span></a>
+   <a href="../" class="names"><strong>Random name picker</strong><span>Draw names without repeats.</span></a>
+   <a href="../food-wheel/" class="food"><strong>Food wheel</strong><span>Spin for dinner ideas or pick a restaurant.</span></a>
+   <a href="../dice-roller/" class="dice-link"><strong>Dice roller</strong><span>Roll a die from 1 to 6 or add up several dice.</span></a>
+   <a href="../finger-picker/" class="finger-link"><strong>Finger picker</strong><span>Hold one finger each to choose who goes first.</span></a>
+   <a href="../team-generator/" class="team-link"><strong>Random team generator</strong><span>Pin captains and split players into even groups.</span></a>
+   <a href="../time-bomb/" class="bomb-link"><strong>Time Bomb game</strong><span>Play hot potato with a hidden timer.</span></a>
+   <a href="../balloon-pop/" class="balloon-link"><strong>Balloon Pop game</strong><span>Pump the balloon and pass the phone before it pops.</span></a>
+   <a href="../bingo-caller/" class="bingo-link"><strong>Bingo caller</strong><span>Call 75 or 90 balls with voice and automatic draws.</span></a>
+   <a href="../draw-straws/" class="straws-link"><strong>Draw Straws</strong><span>Take turns pulling sticks. The shortest straw loses.</span></a>
+   <a href="../spin-the-bottle/" class="bottle-link"><strong>Spin the Bottle</strong><span>Spin to pick the next player around the table.</span></a>
+   <a href="../random-pair-generator/" class="pairs-link"><strong>Random pair generator</strong><span>Match names in pairs for class or doubles.</span></a>
+   <a href="../random-order/" class="order-link"><strong>Random Order Generator</strong><span>Shuffle a list of names and track whose turn it is.</span></a>
+   <a href="../random-seating-chart/" class="seats-link"><strong>Random Seating Chart Generator</strong><span>Pin students to desks and shuffle the rest of the class.</span></a></div></section>
+ <footer><a href="#play">Back to Fortune Cards ↑</a><span class="site-name">Random Picker</span></footer>
+</article>
+
+</body>
+</html>
