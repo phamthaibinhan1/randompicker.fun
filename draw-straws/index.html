@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e6f7ff">
+<title>Draw Straws Online – Short Straw Game for 2–12 Players</title>
+<meta name="description" content="Draw straws on one phone. Choose 2 to 12 players, shuffle the sticks and take turns pulling a straw. The person who draws the short straw loses.">
+<link rel="canonical" href="https://randompicker.fun/draw-straws/">
+<meta property="og:url" content="https://randompicker.fun/draw-straws/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Draw Straws Online – Short Straw Game for 2–12 Players">
+<meta property="og:description" content="Draw straws on one phone. Choose 2 to 12 players, shuffle the sticks and take turns pulling a straw. The person who draws the short straw loses.">
+<meta property="og:image" content="https://randompicker.fun/straws-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Six wooden straws in a smiling blue cup">
+<meta property="og:site_name" content="Random Picker">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="preload" as="font" href="../fonts/nunito-latin.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../fonts/fonts.css?v=bee9d5486d">
+<link rel="stylesheet" href="../style.css?v=f85ce925a3">
+<link rel="stylesheet" href="straws.css?v=60868aa62e">
+<script defer src="../common.js?v=2b3d15207e"></script>
+<script defer src="../controls.js?v=dee004ee62"></script>
+<script defer src="straws.js?v=dc00eb6b0c"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://randompicker.fun/draw-straws/#page","url":"https://randompicker.fun/draw-straws/","name":"Draw Straws Online – Short Straw Game for 2–12 Players","description":"Draw straws on one phone. Choose 2 to 12 players, shuffle the sticks and take turns pulling a straw. The person who draws the short straw loses.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://randompicker.fun/#site","name":"Random Picker","url":"https://randompicker.fun/"}}</script>
+</head>
+<body data-wheel="straws">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+ <symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 9l6 6m0-6-6 6"/></symbol>
+ <symbol id="settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.4"/><path d="M10 2h4l.7 2.6 1.8.9 2.5-.8 2.3 3.6-1.9 2V13.7l1.9 2-2.3 3.6-2.5-.8-1.8.9L14 22h-4l-.7-2.6-1.8-.9-2.5.8-2.3-3.6 1.9-2v-3.4l-1.9-2L5 4.7l2.5.8 1.8-.9Z"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+ <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/></symbol>
+ <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+ <symbol id="mix" viewBox="0 0 24 24"><path d="M2 6h3c6 0 7 12 13 12h4m-4-4 4 4-4 4M2 18h3c2 0 3.3-1.4 4.5-3m5-6C16 6.5 17 6 19 6h3m-4-4 4 4-4 4"/></symbol>
+ <symbol id="bin" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15m-9 4v7m4-7v7"/></symbol>
+ <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h.4M3 12h.4M3 18h.4"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="8.5"/><path d="M12 5V2m-3 0h6m3.5 5 1.7-1.8M12 9v5l3 1.5"/></symbol>
+ <symbol id="award" viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 6H2q0 7 6 6m10-6h4q0 7-6 6m-4 3v5m-4 1h8"/></symbol>
+</svg>
+<div id="play">
+<header>
+ <a href="../" class="brand" aria-label="Random Picker home"><svg viewBox="0 0 48 48" aria-hidden="true" stroke-width="3.3">
+ <rect x="19" y="4" width="10" height="39" rx="5" fill="#ffdc66"/>
+ <rect x="19" y="9" width="10" height="34" rx="5" transform="rotate(-31 24 38)" fill="#ffb741"/>
+ <rect x="19" y="9" width="10" height="34" rx="5" transform="rotate(31 24 38)" fill="#ffca46"/>
+</svg> Straws<span>.</span></a>
+ <nav aria-label="Options">
+ <button class="icon" id="sound" aria-label="Sound" aria-pressed="true"><svg><use href="#speaker"/></svg></button>
+ <button class="icon" id="fullscreen" aria-label="Full screen"><svg><use href="#expand"/></svg></button>
+ <button id="open-games" class="icon" aria-label="Games" title="Games" aria-controls="games" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button></nav>
+</header>
+<main id="straw-game" aria-label="Draw Straws" data-phase="ready">
+ <div id="message" role="status" aria-atomic="true">
+  <h2 id="headline">Draw a straw</h2>
+  <p id="hint">Pull one up. Shortest loses!</p>
+ </div>
+ <div id="arena"><svg id="cup" viewBox="0 0 400 460" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Choose a straw">
+ <defs>
+  <linearGradient id="ceramic" x1=".05" y1=".2" x2=".95" y2=".8">
+   <stop stop-color="#accaff"/><stop offset=".55" stop-color="#8ab4ff"/><stop offset="1" stop-color="#7aa2f4"/>
+  </linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+   <stop stop-color="#b9d5ff"/><stop offset="1" stop-color="#7aa5f9"/>
+  </linearGradient>
+  <linearGradient id="wood">
+   <stop stop-color="#ffe485"/><stop offset=".5" stop-color="#ffd159"/><stop offset=".82" stop-color="#ffc34c"/><stop offset="1" stop-color="#ffab38"/>
+  </linearGradient>
+  <clipPath id="inside"><path d="M-10-20H410V223H336L299 411H101L64 223H-10Z"/></clipPath>
+  <path id="glint" d="M0-14Q2-2 12 0Q2 2 0 14Q-2 2-12 0Q-2-2 0-14" fill="#ffd23c" stroke="#f0a100" stroke-width="1.7"/>
+ </defs>
+ <ellipse id="shadow" cx="200" cy="435" rx="133" ry="17" fill="#a9daf8" stroke="none"/>
+ <g id="tumbler">
+  <g aria-hidden="true" stroke-width="5">
+   <path fill="#8ab4ff" d="M43 236Q41 210 70 205C115 195 285 195 330 205Q359 210 357 236L340 262H60Z"/>
+   <path fill="#17387b" d="M57 222C57 199 343 199 343 222L320 274H80Z"/>
+  </g>
+  <g id="fan" clip-path="url(#inside)"></g>
+  <g id="held" aria-hidden="true"></g>
+  <g id="shell" aria-hidden="true" stroke-width="5.2">
+   <path fill="url(#ceramic)" d="M56 247L89 405Q93 426 120 432C161 442 239 442 280 432Q307 426 311 405L344 247Z"/>
+   <path fill="#346bdd" opacity=".37" stroke="none" d="M58 252Q200 278 315 253L288 391Q284 412 260 416Q176 429 94 412Q99 424 121 429C155 439 245 439 279 429Q304 424 308 403L341 252Z"/>
+   <path d="M89 289L98 333" stroke="#e5f4ff" stroke-width="14" opacity=".75"/>
+   <path fill="url(#rim)" d="M45 218C43 246 357 246 355 218Q365 253 345 261C305 277 95 277 55 261Q35 253 45 218Z"/>
+   <path d="M48 226C66 253 334 253 352 226" stroke="#d6e7ff" stroke-width="5" opacity=".76"/>
+   <g id="expression">
+    <g fill="#ffacc2" stroke="none"><ellipse cx="126" cy="345" rx="15" ry="10"/><ellipse cx="274" cy="345" rx="15" ry="10"/></g>
+    <g class="mood happy" stroke-width="8">
+     <path d="M140 327q9-21 18 0m84 0q9-21 18 0M183 341q17 27 34 0"/>
+    </g>
+    <g class="mood tense" stroke-width="7">
+     <path d="m139 316 18 9-18 8m122-17-18 9 18 8M186 350q14-11 28 0"/>
+    </g>
+    <g class="mood glad">
+     <path stroke-width="7" d="M137 321q11 16 22 0m82 0q11 16 22 0"/>
+     <path d="M180 340h40q-5 26-20 26t-20-26Z" fill="#ff849c" stroke-width="5"/>
+    </g>
+    <g class="mood shocked" fill="#081a44" stroke="none">
+     <ellipse cx="148" cy="321" rx="9" ry="13"/><ellipse cx="252" cy="321" rx="9" ry="13"/>
+     <ellipse cx="200" cy="351" rx="15" ry="20"/>
+     <path stroke="#fff" stroke-width="4" d="M146 316v2m104-2v2"/>
+     <path stroke="#081a44" stroke-width="5" d="M134 300l11-5m121 5-11-5"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <g id="cue" aria-hidden="true">
+  <g id="up"><path stroke="#1366ef" stroke-width="7.5" d="M0 39V13M-12 25 0 13 12 25"/></g>
+  <use href="#glint" transform="translate(-40 44) scale(.75)"/>
+  <use href="#glint" transform="translate(39 22) scale(.58)"/>
+ </g>
+</svg>
+</div>
+ <p id="left">6 straws left</p>
+ <div id="actions">
+  <button id="players" aria-haspopup="dialog" aria-controls="player-picker">
+   <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="10" r="5.7"/><path d="M2 27a9 9 0 0 1 18 0zm17-22a5.7 5.7 0 1 1 0 10m2 3a9 9 0 0 1 9 9h-6"/></svg>
+   Players <span id="player-count">6</span><svg class="chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 7 6 6 6-6" stroke-width="3"/></svg>
+  </button>
+  <button id="shuffle">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h2c7 0 9 12 15 12h3m-3-3 3 3-3 3M2 18h2c2 0 4-1.6 5.6-3.5m4.8-5C16 7.6 17 6 19 6h3m-3-3 3 3-3 3"/></svg>
+   <span>Shuffle</span>
+  </button>
+  <button id="again" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10a8.5 8.5 0 1 1 1.7 7M3.5 4v6h6" stroke-width="3"/></svg>Play again</button>
+ </div>
+</main>
+</div>
+<dialog id="player-picker" aria-labelledby="picker-title">
+ <div><h2 id="picker-title">Players</h2><button class="dismiss" aria-label="Cancel"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+ <div id="counts"></div>
+ <button id="new-round">New round</button>
+</dialog>
+<dialog id="games" aria-labelledby="games-title">
+  <div class="games-heading">
+    <h2 id="games-title">Games</h2>
+    <button id="games-close" class="close" aria-label="Close games" autofocus>
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg>
+    </button>
+  </div>
+  <div class="game-list">
+    <a data-game="names" data-path="" style="--tint:#e3f5ff" href="../">
+      <img alt="" src="../spin.svg">Name Wheel
+    </a>
+    <a data-game="numbers" data-path="number-wheel/" style="--tint:#f0eaff" href="../number-wheel/">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <g transform="rotate(-10 24 24)"><rect x="6" y="6" width="36" height="36" rx="10" fill="#c6acff"/>
+          <path stroke-width="4" d="M21 15l-3 18m12-18-3 18m-12-12h18m-18 6h18"/></g>
+      </svg>Number Wheel
+    </a>
+    <a data-game="food" data-path="food-wheel/" style="--tint:#fff0dd" href="../food-wheel/">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M6 13Q21-2 41 11L28 42Q27 45 25 42Z" fill="#ffdb79"/>
+        <path d="M5 11Q21-3 42 9Q46 11 43 15Q41 17 38 15Q23 6 10 17Q7 19 5 16T5 11Z" fill="#ff994b"/>
+        <g fill="#ff7069" stroke-width="1.8"><circle cx="19" cy="20" r="3.5"/><circle cx="32" cy="16" r="3.5"/><circle cx="27" cy="30" r="3.5"/></g>
+      </svg>Food Wheel
+    </a>
+    <a data-game="coin" data-path="coin-flip/" style="--tint:#fff7cc" href="../coin-flip/">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="26" r="19" fill="#ffad38"/><circle cx="24" cy="22" r="19" fill="#ffda54"/>
+        <circle cx="24" cy="22" r="14" stroke="#e89924" stroke-width="2"/>
+        <path d="m24 12 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" stroke-width="1.9" fill="#fff7bb"/>
+      </svg>Coin Flip
+    </a>
+    <a data-game="dice" data-path="dice-roller/" style="--tint:#ffe9ed" href="../dice-roller/">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <g transform="rotate(12 24 24)"><rect x="7" y="8" width="34" height="35" rx="9" fill="#ff7069"/>
+          <rect x="7" y="5" width="34" height="33" rx="9" fill="#ffabb5"/>
+          <g fill="currentColor" stroke="none"><circle cx="16" cy="14" r="3"/><circle cx="32" cy="14" r="3"/><circle cx="24" cy="21.5" r="3"/><circle cx="16" cy="29" r="3"/><circle cx="32" cy="29" r="3"/></g>
+        </g>
+      </svg>Dice Roller
+    </a>
+    <a data-game="finger" data-path="finger-picker/" style="--tint:#ffefcf" href="../finger-picker/"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="17" r="14" fill="#82dbff" stroke-width="3"/><circle cx="21" cy="17" r="8" fill="#ffda52" stroke-width="2.5"/><path fill="white" stroke-width="3" stroke-linejoin="round" d="M20 43 9 31q-2-6 4-5l5 4V17a3 3 0 0 1 6 0v7q4-2 7 1 4-1 6 2 9 0 2 16Z"/></svg>Finger Picker</a>
+    <a data-game="bomb" data-path="time-bomb/" style="--tint:#e8eaff" href="../time-bomb/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 15q0-6 6-6l5-2" stroke="#e69017" stroke-width="4"/><path fill="#ffdf50" stroke="#ff8b20" stroke-width="2" d="m38 2 2 4 5-2-2 5 3 4-6-1-4 4v-5l-5-3 6-1Z"/><path fill="#6286dc" d="m21 14 2-5 11 4-2 6Z"/><circle cx="21" cy="28" r="16" fill="#233b87"/><path d="m10 25q1-6 7-8" stroke="#99ceff"/><path d="M17 26v4m9-5v4" stroke="white" stroke-width="3"/></svg>Time Bomb</a>
+    <a data-game="balloon" data-path="balloon-pop/" style="--tint:#ffe5eb" href="../balloon-pop/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 33c3 5-7 8-2 13"/><path fill="#ff6372" d="M24 2C4 2 4 27 22 32l-1 3h6l-1-3C44 27 44 2 24 2Z"/><path d="M14 15q1-6 7-8" stroke="white" stroke-width="3"/></svg>Balloon Pop</a><a data-game="teams" data-path="team-generator/" style="--tint:#dcfaef" href="../team-generator/"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#80d0ff" d="M21 41a12.5 12.5 0 0 1 25 0Z"/><circle fill="#80d0ff" cx="33" cy="17" r="9"/><path fill="#89f1bf" d="M2 41a13 13 0 0 1 26 0Z"/><circle fill="#89f1bf" cx="15" cy="17" r="9"/></svg>Team Generator</a><a data-game="pairs" data-path="random-pair-generator/" style="--tint:#fff2d6" href="../random-pair-generator/"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#081a44" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"><path fill="#ffcd37" d="m5 24 6-13 10 3 5-1 9 2 7 10-11 12q-2 2-5 0L12 31Z"/><path fill="#ffdf58" d="M37 13 27 11q-3-1-6 2l-6 6q-2 3 1 5 2 2 5-1l5-4 12 10 6-6Z"/><path d="m25 20 11 9q2 2-1 5l-8-6m5 4q1 3-3 4l-6-5"/><path fill="#ffdd68" d="M13 29q2-3 5 0 3-1 5 3 4 1 1 5-3 4-6 0-4 0-4-3-4-1-1-5Z"/><path d="m18 29-4 5m9-2-5 5"/><path fill="#51abff" d="m2 23 7-14 7 4-7 14Zm30-10 7-4 7 14-7 4Z"/></g></svg>Pairs</a><a data-game="order" data-path="random-order/" style="--tint:#e8eaff" href="../random-order/"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="21" width="15" height="20" rx="3" fill="#83d2ff"/><rect x="30" y="27" width="15" height="14" rx="3" fill="#ff9888"/><rect x="16" y="13" width="16" height="28" rx="3" fill="#ffdb47"/><path d="m22 24 3-2v10m-4 0h7M24 3v4M11 8l3 3m23-3-3 3"/></svg>Random Order</a><a data-game="lucky" data-path="lucky-envelope/" style="--tint:#ffe4df" href="../lucky-envelope/"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-9 24 24)"><rect x="4" y="9" width="40" height="31" rx="6" fill="#ff605d"/><path d="M5 37 21 23h6l16 14" fill="#ff8175"/><path d="M4 14q0-5 6-5h28q6 0 6 5L27 27q-3 2-6 0Z" fill="#ff9586"/><circle cx="24" cy="25" r="7" fill="#ffdb39"/><path d="M24 23v4" stroke="#ea861e"/></g></svg>Lucky Envelope</a><a data-game="seats" data-path="random-seating-chart/" style="--tint:#def9f4" href="../random-seating-chart/"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="4" width="28" height="21" rx="7" fill="#86d3ff"/><path d="M9 29v13h5V29m20 0v13h5V29" fill="#91a9dd"/><rect x="3" y="17" width="42" height="14" rx="4" fill="#ffdb66"/><path d="M4 25h40" stroke="#de8a40" stroke-width="2"/></svg>Seating Chart</a><a data-game="bingo" data-path="bingo-caller/" style="--tint:#d7f6ff" href="../bingo-caller/"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#208bff"/><circle cx="24" cy="21" r="18.85" fill="#47d5ff" stroke="none"/><circle cx="24" cy="24" r="14" fill="#fff" stroke="none"/><path d="M18 18h12l-7 13" stroke-width="4"/><path d="M10 15q3-5 10-7" stroke="#fff" stroke-width="2.8"/></svg>Bingo Caller</a><a data-game="straws" data-path="draw-straws/" style="--tint:#fff0cc" href="../draw-straws/"><svg viewBox="0 0 48 48" aria-hidden="true" stroke-width="3.3">
+ <rect x="19" y="4" width="10" height="39" rx="5" fill="#ffdc66"/>
+ <rect x="19" y="9" width="10" height="34" rx="5" transform="rotate(-31 24 38)" fill="#ffb741"/>
+ <rect x="19" y="9" width="10" height="34" rx="5" transform="rotate(31 24 38)" fill="#ffca46"/>
+</svg>Draw Straws</a><a data-game="bottle" data-path="spin-the-bottle/" style="--tint:#d4faee" href="../spin-the-bottle/"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(32 24 24)" stroke-width="2.8"><path fill="#67e6bf" d="M20 5h8v10q0 3 4 6 3 2 3 7v12q0 5-5 5H18q-5 0-5-5V28q0-5 3-7 4-3 4-6Z"/><path fill="#fff7dc" d="M13 26h22v12H13Z"/><rect x="17.5" y="2" width="13" height="6" rx="2" fill="#ff7167"/><circle cx="24" cy="32" r="3.5" fill="#ffb73e" stroke="none"/></g></svg>Spin the Bottle</a>
+  </div>
+
+</dialog>
+
+<article id="guide" aria-labelledby="guide-title">
+ <h1 id="guide-title">Draw Straws Online <span>Who gets the short straw?</span></h1>
+ <p class="lead">Need someone to go first, wash up or keep score? Agree on the task before you play. Pick the number of players and pass one phone around. Whoever pulls the short straw takes the task.</p>
+ <h2>How to draw a straw</h2>
+ <p>Tap <b>Players</b>, choose from 2 to 12 people and start a round. Each person taps one straw or slides a finger up to pull it out. If the straws are close together, slide sideways to find the one you want before pulling up.</p>
+ <p>A green check means you’re safe. Pass the phone to the next player. A red cross marks the short straw and ends the round. Tap <b>Play again</b> to bring everyone back.</p>
+ <h2>What happens when I shuffle?</h2>
+ <p>There’s exactly one short straw. With six players, each straw has a one-in-six chance of being short at the start. If two people draw long straws, the next player’s chance is one in four. <b>Shuffle</b> mixes only the remaining straws. Players who already drew a long straw stay safe.</p>
+ <section class="related" aria-labelledby="more-wheels"><h2 id="more-wheels">More ways to pick</h2>
+ <div class="wheel-links">   <a href="../spin-the-bottle/" class="bottle-link"><strong>Spin the Bottle</strong><span>Spin to pick the next player around the table.</span></a>
+   <a href="../finger-picker/" class="finger-link"><strong>Finger picker</strong><span>Hold one finger each to choose who goes first.</span></a>
+   <a href="../balloon-pop/" class="balloon-link"><strong>Balloon Pop game</strong><span>Pump the balloon and pass the phone before it pops.</span></a>
+   <a href="../" class="names"><strong>Random name picker</strong><span>Draw names without repeats.</span></a>
+   <a href="../number-wheel/" class="numbers"><strong>Random number wheel</strong><span>Spin 1–10, 1–100 or your own range.</span></a>
+   <a href="../food-wheel/" class="food"><strong>Food wheel</strong><span>Spin for dinner ideas or pick a restaurant.</span></a>
+   <a href="../coin-flip/" class="coin-link"><strong>Flip a coin</strong><span>Heads, tails or two choices of your own.</span></a>
+   <a href="../dice-roller/" class="dice-link"><strong>Dice roller</strong><span>Roll a die from 1 to 6 or add up several dice.</span></a>
+   <a href="../team-generator/" class="team-link"><strong>Random team generator</strong><span>Pin captains and split players into even groups.</span></a>
+   <a href="../time-bomb/" class="bomb-link"><strong>Time Bomb game</strong><span>Play hot potato with a hidden timer.</span></a>
+   <a href="../bingo-caller/" class="bingo-link"><strong>Bingo caller</strong><span>Call 75 or 90 balls with voice and automatic draws.</span></a>
+   <a href="../random-pair-generator/" class="pairs-link"><strong>Random pair generator</strong><span>Match names in pairs for class or doubles.</span></a>
+   <a href="../random-order/" class="order-link"><strong>Random Order Generator</strong><span>Shuffle a list of names and track whose turn it is.</span></a>
+   <a href="../lucky-envelope/" class="lucky-link"><strong>Lucky Envelope Game</strong><span>Pass the phone to pick a winner or decide who pays.</span></a>
+   <a href="../random-seating-chart/" class="seats-link"><strong>Random Seating Chart Generator</strong><span>Pin students to desks and shuffle the rest of the class.</span></a></div></section>
+ <footer><a href="#play">Back to Draw Straws ↑</a><span class="site-name">Random Picker</span></footer>
+</article>
+
+</body>
+</html>
